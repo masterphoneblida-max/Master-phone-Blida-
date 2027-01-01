@@ -145,7 +145,8 @@ export const Word: React.FC<{
   );
 };
 
-const LOOPS = { A: 39, B: 42, C: 30, D: 33 } as const;
+/** Usable frames [first, count]: in the others the head leaves the picture. */
+const LOOPS = { A: [0, 39], B: [0, 42], D: [18, 15] } as const;
 const rgb = (c: string, i: number) =>
   parseInt(c.slice(1 + i * 2, 3 + i * 2), 16) / 255;
 /** The customer as a cut-out print, stepped at 15 fps like stop motion. */
@@ -160,9 +161,9 @@ export const Man: React.FC<{
   readonly style?: React.CSSProperties;
 }> = ({ clip, from, x, y, width, tone = null, tilt = 0, style }) => {
   const f = useCurrentFrame();
-  const n = LOOPS[clip];
+  const [first, n] = LOOPS[clip];
   const k = Math.max(0, Math.floor((f - from + 8) / 2)) % (2 * n - 2);
-  const i = k < n ? k : 2 * n - 2 - k;
+  const i = first + (k < n ? k : 2 * n - 2 - k);
   const id = `duo-${tone}`;
   return (
     <>

@@ -1070,7 +1070,7 @@ const Proof = () => {
         </Cut>
         <Word
           at={at(98.94)}
-          y={1560}
+          y={1455}
           x={400}
           size={130}
           color={P[0]}
@@ -1078,7 +1078,7 @@ const Proof = () => {
         >
           كي
         </Word>
-        <Word at={at(99.2)} y={1660} x={400} size={175} color={E[1]}>
+        <Word at={at(99.2)} y={1660} x={470} size={175} color={E[1]}>
           النتيجة
         </Word>
       </Plane>
@@ -1100,7 +1100,7 @@ const Take = () => {
   return (
     <AbsoluteFill>
       <Wall top="#8CC4A8" low="#1E5343" />
-      <Word at={at(99.9)} y={265} size={135} color="#F2FBF4" face="serif">
+      <Word at={at(99.9)} y={165} size={115} color="#F2FBF4" face="serif">
         هاني جيت
       </Word>
       <Studio
@@ -1126,8 +1126,16 @@ const Take = () => {
           position={[0, -1.63, 0]}
         />
         <HonorBox
-          position={[0, mix(7, 0.16, p) + bounce, 0]}
-          rotation={[0, mix(-2.4, -0.42, p) + t0 * 0.12, (1 - p) * 0.5]}
+          position={[
+            0,
+            mix(mix(6, 0.95, ramp(f, c.from - 6, 16)), 0.16, p) + bounce,
+            0,
+          ]}
+          rotation={[
+            0,
+            mix(-1.5 + t0 * 0.8, -0.42, p) + t0 * 0.12,
+            (1 - p) * 0.14,
+          ]}
         />
       </Studio>
       <Word at={at(100.62)} y={1725} x={770} size={190} color="#fff">
