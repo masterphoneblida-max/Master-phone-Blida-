@@ -1,0 +1,59 @@
+# Tests the Real SFX sound design and renders the SoundDesignDemo composition
+# with Remotion on GitHub's network, then uploads the final MP4, the separate
+# effects WAV, the credits and the checks as an artifact (kept 14 days).
+# No customer footage is used: the demo and the test film are made here.
+name: Sound design render
+
+on:
+  pull_request:
+    paths:
+      - ".claude/skills/real-sfx/**"
+      - "master-video-pro/scripts/sound-design*"
+      - "master-video-pro/scripts/export-cues.mjs"
+      - "master-video-pro/src/**"
+      - "master-video-pro/package.json"
+      - ".github/workflows/sound-design.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sound-design-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: master-video-pro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: master-video-pro/package-lock.json
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci
+      - name: Lint and type-check
+        run: npm run lint
+      - name: Offline tests and a test film (Python, FFmpeg, Real SFX)
+        run: npm run test:sfx
+      - name: Real SFX self test
+        working-directory: .claude/skills/real-sfx
+        run: python3 tests/selftest.py | tail -n 5
+      - name: Render SoundDesignDemo with Remotion and add its sound design
+        run: npm run sfx:demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sound-design-demo
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            master-video-pro/out/sound-design-demo-final*
+            master-video-pro/out/sound-design-test-final*

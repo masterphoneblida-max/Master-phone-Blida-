@@ -1,0 +1,58 @@
+[
+  {
+    "type": "glitch",
+    "file": "glitch.wav",
+    "source": "Glitch / Glitch 01",
+    "license": "cc0",
+    "creator": "JacksonMiller0",
+    "url": "https://freesound.org/people/JacksonMiller0/sounds/237607"
+  },
+  {
+    "type": "impact",
+    "file": "impact.wav",
+    "source": "Cinematic Impact / Deep Cinematic Impact",
+    "license": "by",
+    "creator": "MeijstroAudio",
+    "url": "https://freesound.org/people/MeijstroAudio/sounds/377303"
+  },
+  {
+    "type": "chime",
+    "file": "notification.wav",
+    "source": "Notification / Notification Sound",
+    "license": "cc0",
+    "creator": "yfjesse",
+    "url": "https://freesound.org/people/yfjesse/sounds/235911"
+  },
+  {
+    "type": "pop",
+    "file": "pop.wav",
+    "source": "Pop / Pop 2",
+    "license": "cc0",
+    "creator": "greenvwbeetle",
+    "url": "https://freesound.org/people/greenvwbeetle/sounds/244654"
+  },
+  {
+    "type": "camera",
+    "file": "shutter.wav",
+    "source": "Camera Shutter / Camera Shutter",
+    "license": "cc0",
+    "creator": "roachpowder",
+    "url": "https://freesound.org/people/roachpowder/sounds/170229"
+  },
+  {
+    "type": "whoosh",
+    "file": "transition.wav",
+    "source": "Digital Transition / Swipe.wav",
+    "license": "cc0",
+    "creator": "MATRIXXX_",
+    "url": "https://freesound.org/people/MATRIXXX_/sounds/702773"
+  },
+  {
+    "type": "whoosh",
+    "file": "whoosh.wav",
+    "source": "Whoosh / Swosh swoosh whoosh air sound, free, high quality",
+    "license": "cc0",
+    "creator": "qubodup",
+    "url": "https://freesound.org/people/qubodup/sounds/60026"
+  }
+]
