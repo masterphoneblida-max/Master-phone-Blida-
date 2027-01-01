@@ -1,0 +1,59 @@
+{
+  "whoosh": {
+    "label": "Whoosh",
+    "queries": ["whoosh", "swoosh", "swish whoosh"],
+    "seconds": [0.3, 2.5],
+    "volume": 0.25
+  },
+  "impact": {
+    "label": "Cinematic Impact",
+    "queries": [
+      "cinematic impact",
+      "cinematic hit",
+      "boom impact",
+      "trailer hit"
+    ],
+    "seconds": [0.4, 4],
+    "volume": 0.3
+  },
+  "shutter": {
+    "label": "Camera Shutter",
+    "queries": ["camera shutter", "shutter click", "camera click"],
+    "seconds": [0.08, 1.5],
+    "volume": 0.3
+  },
+  "glitch": {
+    "label": "Glitch",
+    "queries": ["glitch", "digital glitch", "glitch noise"],
+    "seconds": [0.15, 2.5],
+    "volume": 0.15
+  },
+  "pop": {
+    "label": "Pop",
+    "queries": ["pop", "bubble pop", "pop click"],
+    "seconds": [0.04, 1],
+    "volume": 0.2
+  },
+  "transition": {
+    "label": "Digital Transition",
+    "queries": [
+      "digital transition",
+      "transition swipe",
+      "sci-fi transition",
+      "interface transition"
+    ],
+    "seconds": [0.3, 3],
+    "volume": 0.25
+  },
+  "notification": {
+    "label": "Notification",
+    "queries": [
+      "notification",
+      "notification ding",
+      "message notification",
+      "ui notification"
+    ],
+    "seconds": [0.15, 2.5],
+    "volume": 0.12
+  }
+}

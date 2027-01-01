@@ -1,0 +1,65 @@
+# Fetches commercial-use sound effects (and optional images) from Openverse
+# into master-video-pro, then commits them with their credits.
+# Runs on pull requests that change the Openverse scripts, and by hand from
+# the Actions tab (Run workflow), where an image search can be added.
+name: Openverse sound effects
+
+on:
+  pull_request:
+    paths:
+      - "master-video-pro/scripts/openverse*"
+      - ".github/workflows/openverse.yml"
+  workflow_dispatch:
+    inputs:
+      images:
+        description: "Optional image search, e.g. smartphone"
+        required: false
+        default: ""
+      count:
+        description: "How many images"
+        required: false
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openverse-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: master-video-pro
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Unit tests
+        run: node --test scripts/openverse.test.mjs
+      - name: Test the Openverse API
+        run: node scripts/openverse.mjs test
+      - name: Fetch sound effects
+        run: node scripts/openverse.mjs sfx || echo "::warning::Some effects were not found; the built-in sounds stay in use for them."
+      - name: Fetch images
+        if: github.event_name == 'workflow_dispatch' && inputs.images != ''
+        env:
+          QUERY: ${{ inputs.images }}
+          COUNT: ${{ inputs.count }}
+        run: node scripts/openverse.mjs images "$QUERY" --count "$COUNT"
+      - name: Commit files and credits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/openverse public/sfx/openverse public/images/openverse 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Update Openverse sound effects and credits"
+          git push
