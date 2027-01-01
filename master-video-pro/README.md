@@ -33,10 +33,10 @@ NC (non-commercial) and ND (no changes) licences are refused, and so is music.
 Each file's licence is checked again on Openverse before it is downloaded.
 
 - `node scripts/openverse.mjs test` - check that the API answers
-- `node scripts/openverse.mjs sfx [name ...] [--dry-run]` - fetch Whoosh, Cinematic Impact, Camera Shutter, Glitch, Pop, Digital Transition and Notification into `public/sfx/openverse/` (needs FFmpeg to trim, level and find each sound's peak)
+- `node scripts/openverse.mjs sfx [name ...] [--missing] [--dry-run]` - fetch Whoosh, Cinematic Impact, Camera Shutter, Glitch, Pop, Digital Transition and Notification into `public/sfx/openverse/` (needs FFmpeg to trim, level and find each sound's peak)
 - `node scripts/openverse.mjs images "smartphone" --count 4 [--dry-run]` - fetch images into `public/images/openverse/`
 - `node --test scripts/openverse.test.mjs` - offline tests of the licence and sound checks
-- Searches and levels per effect: `scripts/openverse-effects.json`
+- Searches, levels and rules per effect (`avoid` words, `prefer` words, `reject` Openverse ids): `scripts/openverse-effects.json`. To replace one sound, add its id to `reject`, delete its entry from `src/openverse/sfx.json`, and run `sfx --missing` (the GitHub Action does this on its next run).
 - Records (source, creator, licence, link, credit line): `src/openverse/sfx.json` and `src/openverse/images.json`
 - Credits to copy into the video description: `public/sfx/openverse/CREDITS.md` and `public/images/openverse/CREDITS.md`. CC BY and CC BY-SA need this credit.
 - Rate limit: anonymous searches run out fast on shared cloud and GitHub addresses. Register once at https://api.openverse.org/v1/#tag/auth, then set `OPENVERSE_CLIENT_ID` and `OPENVERSE_CLIENT_SECRET` (as repository secrets for the GitHub Action, or as environment variables).

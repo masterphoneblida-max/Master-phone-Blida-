@@ -3,7 +3,7 @@
 // images for MASTER VIDEO PRO.
 //
 //   node scripts/openverse.mjs test                       check that the API answers
-//   node scripts/openverse.mjs sfx [name ...] [--dry-run] fetch the sound effects
+//   node scripts/openverse.mjs sfx [name ...] [--missing] [--dry-run]  fetch the sound effects
 //   node scripts/openverse.mjs images "query" [--count 4] [--dry-run]
 //
 // Only items whose licence allows commercial use AND changes (CC0, Public
@@ -80,22 +80,26 @@ const record = (item) => ({
 // ---------------------------------------------------------------- sound choice
 
 /** True when a result is a short, non-musical sound effect. */
-export const isSoundEffect = (item, [min, max]) => {
+const wordsOf = (item) =>
+  [item.title ?? "", ...(item.tags ?? []).map((t) => t.name ?? t)]
+    .join(" ")
+    .toLowerCase();
+
+/** True when a result is a short, non-musical sound effect without any `avoid` word. */
+export const isSoundEffect = (item, [min, max], avoid = []) => {
   if (item.mature) return false;
   if (item.category && item.category !== "sound_effect") return false;
   if (Array.isArray(item.genres) && item.genres.length > 0) return false;
   const seconds = (item.duration ?? 0) / 1000;
   if (!seconds || seconds > Math.max(max * 2, 8) || seconds < min / 2)
     return false;
-  const words = [
-    item.title ?? "",
-    ...(item.tags ?? []).map((t) => t.name ?? t),
-  ].join(" ");
+  const words = wordsOf(item);
+  if (avoid.some((w) => words.includes(w.toLowerCase()))) return false;
   return !MUSIC_WORDS.test(words);
 };
 
 /** Higher is better: duration close to the ideal window, public domain first, words that match. */
-export const score = (item, query, [min, max]) => {
+export const score = (item, query, [min, max], prefer = []) => {
   const seconds = (item.duration ?? 0) / 1000;
   let s =
     seconds >= min && seconds <= max
@@ -107,21 +111,42 @@ export const score = (item, query, [min, max]) => {
     `${item.title ?? ""} ${(item.tags ?? []).map((t) => t.name ?? t).join(" ")}`.toLowerCase();
   for (const word of query.toLowerCase().split(/\s+/))
     if (text.includes(word)) s += 2;
+  for (const word of prefer) if (text.includes(word.toLowerCase())) s += 3;
   if (/\.(wav|flac|mp3|ogg)$/i.test(item.url ?? "") || item.filetype) s += 0.5;
   return s;
 };
 
-export const pickSound = (results, query, window, exclude = new Set()) =>
-  results
-    .filter(
-      (r) =>
-        !exclude.has(r.id) &&
+/** Candidates that pass every check, best first. `effect` may hold `avoid`, `prefer` and `reject` (ids). */
+export const rankSounds = (results, query, window, effect = {}) => {
+  const reject = new Set(effect.reject ?? []);
+  const seen = new Set();
+  return results
+    .filter((r) => {
+      if (seen.has(r.id)) return false;
+      seen.add(r.id);
+      return (
+        !reject.has(r.id) &&
         licenseAllows(r) &&
-        isSoundEffect(r, window) &&
-        r.url,
-    )
-    .map((r) => ({ r, s: score(r, query, window) }))
-    .sort((a, b) => b.s - a.s)[0]?.r;
+        isSoundEffect(r, window, effect.avoid) &&
+        r.url
+      );
+    })
+    .map((r) => ({ r, s: score(r, query, window, effect.prefer) }))
+    .sort((a, b) => b.s - a.s)
+    .map(({ r }) => r);
+};
+
+export const pickSound = (
+  results,
+  query,
+  window,
+  exclude = new Set(),
+  effect = {},
+) =>
+  rankSounds(results, query, window, {
+    ...effect,
+    reject: [...(effect.reject ?? []), ...exclude],
+  })[0];
 
 // ---------------------------------------------------------------- HTTP
 
@@ -327,10 +352,13 @@ export const test = async (fetchImpl) => {
   return data;
 };
 
-const sfx = async (names, dryRun) => {
+const sfx = async (names, dryRun, missingOnly) => {
   const effects = readJson(join(ROOT, "scripts/openverse-effects.json"), {});
   const manifest = readJson(SFX_MANIFEST, { effects: {} });
-  const todo = names.length ? names : Object.keys(effects);
+  const todo = (names.length ? names : Object.keys(effects)).filter(
+    (n) => !missingOnly || !manifest.effects[n],
+  );
+  if (!todo.length) console.log("Every effect already has an Openverse file.");
   const ffmpeg = hasFfmpeg();
   if (!dryRun) mkdirSync(SFX_DIR, { recursive: true });
   const failures = [];
@@ -342,36 +370,33 @@ const sfx = async (names, dryRun) => {
           `Unknown effect "${name}". Known: ${Object.keys(effects).join(", ")}`,
         );
       const window = effect.seconds;
-      let chosen;
-      const tried = new Set();
+      // Search every query, then take the best candidate across all of them.
+      const pool = [];
       for (const q of effect.queries) {
-        let results = [];
         try {
-          ({ results = [] } = await searchAudio(q, undefined));
+          const { results = [] } = await searchAudio(q, undefined);
+          pool.push(...results);
         } catch (err) {
           if (/rate limit/.test(err.message)) throw err;
           console.warn(`  ${name}: ${err.message}`);
-          continue;
         }
-        // Try the best few until one passes the licence re-check and downloads.
-        for (let i = 0; i < 3 && !chosen; i++) {
-          const pick = pickSound(results, q, window, tried);
-          if (!pick) break;
-          tried.add(pick.id);
-          try {
-            chosen = { item: await verify("audio", pick), query: q };
-          } catch (err) {
-            console.warn(`  ${name}: ${err.message}`);
-          }
+      }
+      let chosen;
+      const query = effect.queries[0];
+      for (const pick of rankSounds(pool, query, window, effect).slice(0, 5)) {
+        try {
+          chosen = { item: await verify("audio", pick), query };
+          break;
+        } catch (err) {
+          console.warn(`  ${name}: ${err.message}`);
         }
-        if (chosen) break;
       }
       if (!chosen) {
         failures.push(name);
         console.warn(`✗ ${effect.label}: no commercial-use sound effect found`);
         continue;
       }
-      const { item, query } = chosen;
+      const { item } = chosen;
       console.log(
         `✓ ${effect.label} ← “${item.title}” by ${item.creator} (${licenseName(item)}, ${(item.duration / 1000).toFixed(2)} s, query “${query}”)`,
       );
@@ -486,11 +511,12 @@ const main = async () => {
   );
   const [command, ...params] = rest;
   if (command === "test") await test();
-  else if (command === "sfx") await sfx(params, dryRun);
+  else if (command === "sfx")
+    await sfx(params, dryRun, args.includes("--missing"));
   else if (command === "images") await images(params.join(" "), count, dryRun);
   else {
     console.log(
-      'Usage: node scripts/openverse.mjs test | sfx [name ...] [--dry-run] | images "query" [--count N] [--dry-run]',
+      'Usage: node scripts/openverse.mjs test | sfx [name ...] [--missing] [--dry-run] | images "query" [--count N] [--dry-run]',
     );
     process.exitCode = 2;
   }

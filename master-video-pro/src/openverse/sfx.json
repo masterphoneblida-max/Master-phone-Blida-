@@ -18,24 +18,6 @@
       "openverseUrl": "https://api.openverse.org/v1/audio/f1dc6045-7965-41de-87f8-4731d2583fd2/",
       "attribution": "\"Swosh swoosh whoosh air sound, free, high quality\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
     },
-    "impact": {
-      "label": "Cinematic Impact",
-      "file": "sfx/openverse/impact.wav",
-      "volume": 0.3,
-      "durationMs": 4011,
-      "peakMs": 9,
-      "id": "b7744130-50d3-47df-bc27-24d3c3f51c00",
-      "title": "PUNCH-BOXING-01.wav",
-      "creator": "newagesoup",
-      "creatorUrl": "https://freesound.org/people/newagesoup",
-      "provider": "freesound",
-      "license": "cc0",
-      "licenseVersion": "1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "sourceUrl": "https://freesound.org/people/newagesoup/sounds/348244",
-      "openverseUrl": "https://api.openverse.org/v1/audio/b7744130-50d3-47df-bc27-24d3c3f51c00/",
-      "attribution": "\"PUNCH-BOXING-01.wav\" by newagesoup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
-    },
     "shutter": {
       "label": "Camera Shutter",
       "file": "sfx/openverse/shutter.wav",

@@ -9,12 +9,30 @@
     "label": "Cinematic Impact",
     "queries": [
       "cinematic impact",
+      "cinematic boom",
+      "trailer impact",
       "cinematic hit",
-      "boom impact",
-      "trailer hit"
+      "epic impact",
+      "braam"
     ],
-    "seconds": [0.4, 4],
-    "volume": 0.3
+    "seconds": [0.8, 4],
+    "volume": 0.3,
+    "prefer": ["cinematic", "trailer", "boom", "epic", "braam", "deep"],
+    "avoid": [
+      "punch",
+      "boxing",
+      "kick",
+      "fight",
+      "slap",
+      "body",
+      "door",
+      "glass",
+      "metal",
+      "gun",
+      "footstep",
+      "knock"
+    ],
+    "reject": ["b7744130-50d3-47df-bc27-24d3c3f51c00"]
   },
   "shutter": {
     "label": "Camera Shutter",

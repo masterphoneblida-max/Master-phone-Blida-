@@ -11,6 +11,7 @@ import {
   isSoundEffect,
   licenseAllows,
   pickSound,
+  rankSounds,
   searchAudio,
   wavInfo,
 } from "./openverse.mjs";
@@ -155,4 +156,22 @@ test("a long rate-limit wait stops at once with a clear message", async () => {
     get("/audio/", {}, fake),
     /rate limit reached .*OPENVERSE_CLIENT_ID/,
   );
+});
+
+test("effect rules: avoid words, rejected ids and preferred words", () => {
+  const w = [0.8, 4];
+  const punch = item({ id: "punch", title: "PUNCH-BOXING-01", duration: 2000 });
+  const plain = item({ id: "plain", title: "Impact 3", duration: 2000 });
+  const boom = item({ id: "boom", title: "Cinematic boom", duration: 2500 });
+  const rule = {
+    avoid: ["punch", "boxing"],
+    prefer: ["cinematic", "boom"],
+    reject: ["plain"],
+  };
+  assert.deepEqual(
+    rankSounds([punch, plain, boom], "impact", w, rule).map((r) => r.id),
+    ["boom"],
+  );
+  // Without the rule, the punch is an ordinary candidate.
+  assert.equal(rankSounds([punch], "impact", w).length, 1);
 });
