@@ -1,0 +1,128 @@
+[
+  {
+    "chapter": "hook",
+    "src": 7.35,
+    "frames": 101,
+    "from": 0
+  },
+  {
+    "chapter": "exchange",
+    "src": 0.36,
+    "frames": 79,
+    "from": 101
+  },
+  {
+    "chapter": "owner",
+    "src": 3.88,
+    "frames": 44,
+    "from": 180
+  },
+  {
+    "chapter": "shop",
+    "src": 10.71,
+    "frames": 85,
+    "from": 224
+  },
+  {
+    "chapter": "opinion",
+    "src": 13.59,
+    "frames": 143,
+    "from": 309
+  },
+  {
+    "chapter": "phones",
+    "src": 20.82,
+    "frames": 91,
+    "from": 452
+  },
+  {
+    "chapter": "advice",
+    "src": 26.56,
+    "frames": 62,
+    "from": 543
+  },
+  {
+    "chapter": "advice",
+    "src": 29.35,
+    "frames": 51,
+    "from": 605
+  },
+  {
+    "chapter": "client",
+    "src": 36.23,
+    "frames": 55,
+    "from": 656
+  },
+  {
+    "chapter": "client",
+    "src": 38.07,
+    "frames": 46,
+    "from": 711
+  },
+  {
+    "chapter": "client",
+    "src": 41.71,
+    "frames": 72,
+    "from": 757
+  },
+  {
+    "chapter": "eyes",
+    "src": 44.16,
+    "frames": 69,
+    "from": 829
+  },
+  {
+    "chapter": "harrach",
+    "src": 47.24,
+    "frames": 83,
+    "from": 898
+  },
+  {
+    "chapter": "harrach",
+    "src": 50.3,
+    "frames": 89,
+    "from": 981
+  },
+  {
+    "chapter": "value",
+    "src": 61.41,
+    "frames": 62,
+    "from": 1070
+  },
+  {
+    "chapter": "value",
+    "src": 68.38,
+    "frames": 42,
+    "from": 1132
+  },
+  {
+    "chapter": "value",
+    "src": 71.28,
+    "frames": 26,
+    "from": 1174
+  },
+  {
+    "chapter": "thanks",
+    "src": 85.81,
+    "frames": 83,
+    "from": 1200
+  },
+  {
+    "chapter": "thanks",
+    "src": 98.7,
+    "frames": 72,
+    "from": 1283
+  },
+  {
+    "chapter": "roses",
+    "src": 101.15,
+    "frames": 43,
+    "from": 1355
+  },
+  {
+    "chapter": "roses",
+    "src": 105.39,
+    "frames": 56,
+    "from": 1398
+  }
+]

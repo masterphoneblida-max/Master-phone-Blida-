@@ -24,3 +24,14 @@ One camera travels over a board of 11 stations, one per idea in the speech.
 - `npm run render:magic6` - render `out/honor-magic-6-pro.mp4`
 - Captions, stations and word timings: `src/magic6/timeline.ts`. Camera moves: `camera.ts`. Scenes: `stations.tsx`.
 - Needs, in `public/magic6/` (not committed): clips `cam`, `screen`, `hold`, `back`, `about` (`.mp4` plus a `.jpg` still each) and the phone textures `back-clean.png`, `back-label.png`.
+
+## Testimony 3D film
+
+One camera flies through 14 three.js sets behind a red ribbon that ends in the shop logo.
+
+- `python3 scripts/prepare.py SOURCE.mp4 testimony` - voice track from `scripts/cuts-testimony.json`
+- `python3 scripts/mix-testimony.py` - places the sound effects on the cues and ducks them under the voice
+- `npm run render:testimony` - render `out/testimony.mp4` (about 12 minutes on a 4-core cloud session)
+- Captions, word timings and set positions: `src/testimony/timeline.ts`. Camera: `camera.ts`. Sets: `sets.tsx`. Materials, phones, 3D lettering: `kit3d.tsx`.
+- New 3D words: edit `src/testimony/words.json`, then run `scripts/render-words.mjs` and `scripts/trace-shapes.py` to refresh `shapes.json` (the logo outline comes from the shop's logo video).
+- Needs, in `public/testimony/` (not committed): phone backs `honor.png`, `oneplus.png`, logo phones `logo-phones.png`, footage frames `honor/0001.jpg` to `0240.jpg`, and the library effects in `sfx/`.
