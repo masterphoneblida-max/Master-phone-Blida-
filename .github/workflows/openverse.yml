@@ -50,11 +50,14 @@ jobs:
       - name: Unit tests
         run: node --test scripts/openverse.test.mjs
       - name: Test the Openverse API
-        run: node scripts/openverse.mjs test
+        id: api
+        # A rate limit on GitHub's shared addresses is Openverse's, not a code error.
+        run: node scripts/openverse.mjs test || { echo "::warning::Openverse did not answer; see the log. Add OPENVERSE_CLIENT_ID and OPENVERSE_CLIENT_SECRET secrets for a higher limit."; echo "skip=1" >> "$GITHUB_OUTPUT"; }
       - name: Fetch sound effects
+        if: steps.api.outputs.skip != '1'
         run: node scripts/openverse.mjs sfx || echo "::warning::Some effects were not found; the built-in sounds stay in use for them."
       - name: Fetch images
-        if: github.event_name == 'workflow_dispatch' && inputs.images != ''
+        if: steps.api.outputs.skip != '1' && github.event_name == 'workflow_dispatch' && inputs.images != ''
         env:
           QUERY: ${{ inputs.images }}
           COUNT: ${{ inputs.count }}
