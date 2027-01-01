@@ -1,6 +1,8 @@
 import { Composition } from "remotion";
 import { HonorTestimonial } from "./honor/HonorTestimonial";
 import { END_FRAMES, TALK_FRAMES } from "./honor/timeline";
+import { Magic6 } from "./magic6/Magic6";
+import { END_FRAMES as MAGIC6_END, talkFrames } from "./magic6/timeline";
 import { MasterPhoneBlida } from "./MasterPhoneBlida";
 
 export const RemotionRoot: React.FC = () => {
@@ -22,6 +24,14 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ price: "" }}
+      />
+      <Composition
+        id="Magic6"
+        component={Magic6}
+        durationInFrames={talkFrames + MAGIC6_END}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

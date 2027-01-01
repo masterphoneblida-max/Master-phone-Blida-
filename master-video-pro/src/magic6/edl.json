@@ -1,0 +1,170 @@
+[
+  {
+    "chapter": "hook",
+    "src": 8.83,
+    "frames": 98,
+    "from": 0
+  },
+  {
+    "chapter": "welcome",
+    "src": 0.95,
+    "frames": 236,
+    "from": 98
+  },
+  {
+    "chapter": "opinion",
+    "src": 12.11,
+    "frames": 134,
+    "from": 334
+  },
+  {
+    "chapter": "opinion",
+    "src": 16.57,
+    "frames": 157,
+    "from": 468
+  },
+  {
+    "chapter": "opinion",
+    "src": 21.79,
+    "frames": 95,
+    "from": 625
+  },
+  {
+    "chapter": "client",
+    "src": 25.21,
+    "frames": 39,
+    "from": 720
+  },
+  {
+    "chapter": "client",
+    "src": 26.6,
+    "frames": 49,
+    "from": 759
+  },
+  {
+    "chapter": "client",
+    "src": 28.96,
+    "frames": 32,
+    "from": 808
+  },
+  {
+    "chapter": "client",
+    "src": 30.85,
+    "frames": 79,
+    "from": 840
+  },
+  {
+    "chapter": "convinced",
+    "src": 34.79,
+    "frames": 24,
+    "from": 919
+  },
+  {
+    "chapter": "convinced",
+    "src": 35.6,
+    "frames": 54,
+    "from": 943
+  },
+  {
+    "chapter": "convinced",
+    "src": 37.88,
+    "frames": 53,
+    "from": 997
+  },
+  {
+    "chapter": "convinced",
+    "src": 40.11,
+    "frames": 93,
+    "from": 1050
+  },
+  {
+    "chapter": "camera",
+    "src": 52.81,
+    "frames": 96,
+    "from": 1143
+  },
+  {
+    "chapter": "specs",
+    "src": 57.86,
+    "frames": 89,
+    "from": 1239
+  },
+  {
+    "chapter": "specs",
+    "src": 63.39,
+    "frames": 64,
+    "from": 1328
+  },
+  {
+    "chapter": "specs",
+    "src": 66.56,
+    "frames": 66,
+    "from": 1392
+  },
+  {
+    "chapter": "network",
+    "src": 71.85,
+    "frames": 87,
+    "from": 1458
+  },
+  {
+    "chapter": "network",
+    "src": 84.72,
+    "frames": 95,
+    "from": 1545
+  },
+  {
+    "chapter": "satellite",
+    "src": 87.87,
+    "frames": 70,
+    "from": 1640
+  },
+  {
+    "chapter": "chip",
+    "src": 90.34,
+    "frames": 84,
+    "from": 1710
+  },
+  {
+    "chapter": "chip",
+    "src": 93.36,
+    "frames": 52,
+    "from": 1794
+  },
+  {
+    "chapter": "chip",
+    "src": 96.06,
+    "frames": 75,
+    "from": 1846
+  },
+  {
+    "chapter": "remote",
+    "src": 98.55,
+    "frames": 108,
+    "from": 1921
+  },
+  {
+    "chapter": "remote",
+    "src": 102.16,
+    "frames": 56,
+    "from": 2029
+  },
+  {
+    "chapter": "bye",
+    "src": 104.02,
+    "frames": 86,
+    "from": 2085
+  },
+  {
+    "chapter": "bye",
+    "src": 106.87,
+    "frames": 64,
+    "from": 2171
+  },
+  {
+    "chapter": "bye",
+    "src": 116.35,
+    "frames": 44,
+    "from": 2235
+  }
+]
