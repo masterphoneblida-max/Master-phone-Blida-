@@ -4,6 +4,7 @@ import { END_FRAMES, TALK_FRAMES } from "./honor/timeline";
 import { Magic6 } from "./magic6/Magic6";
 import { END_FRAMES as MAGIC6_END, talkFrames } from "./magic6/timeline";
 import { MasterPhoneBlida } from "./MasterPhoneBlida";
+import { SFX_DEMO_FRAMES, SfxDemo } from "./openverse/SfxDemo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -29,6 +30,14 @@ export const RemotionRoot: React.FC = () => {
         id="Magic6"
         component={Magic6}
         durationInFrames={talkFrames + MAGIC6_END}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SfxDemo"
+        component={SfxDemo}
+        durationInFrames={SFX_DEMO_FRAMES}
         fps={30}
         width={1080}
         height={1920}

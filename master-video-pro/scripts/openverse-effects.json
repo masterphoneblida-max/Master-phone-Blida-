@@ -1,0 +1,77 @@
+{
+  "whoosh": {
+    "label": "Whoosh",
+    "queries": ["whoosh", "swoosh", "swish whoosh"],
+    "seconds": [0.3, 2.5],
+    "volume": 0.25
+  },
+  "impact": {
+    "label": "Cinematic Impact",
+    "queries": [
+      "cinematic impact",
+      "cinematic boom",
+      "trailer impact",
+      "cinematic hit",
+      "epic impact",
+      "braam"
+    ],
+    "seconds": [0.8, 4],
+    "volume": 0.3,
+    "prefer": ["cinematic", "trailer", "boom", "epic", "braam", "deep"],
+    "avoid": [
+      "punch",
+      "boxing",
+      "kick",
+      "fight",
+      "slap",
+      "body",
+      "door",
+      "glass",
+      "metal",
+      "gun",
+      "footstep",
+      "knock"
+    ],
+    "reject": ["b7744130-50d3-47df-bc27-24d3c3f51c00"]
+  },
+  "shutter": {
+    "label": "Camera Shutter",
+    "queries": ["camera shutter", "shutter click", "camera click"],
+    "seconds": [0.08, 1.5],
+    "volume": 0.3
+  },
+  "glitch": {
+    "label": "Glitch",
+    "queries": ["glitch", "digital glitch", "glitch noise"],
+    "seconds": [0.15, 2.5],
+    "volume": 0.15
+  },
+  "pop": {
+    "label": "Pop",
+    "queries": ["pop", "bubble pop", "pop click"],
+    "seconds": [0.04, 1],
+    "volume": 0.2
+  },
+  "transition": {
+    "label": "Digital Transition",
+    "queries": [
+      "digital transition",
+      "transition swipe",
+      "sci-fi transition",
+      "interface transition"
+    ],
+    "seconds": [0.3, 3],
+    "volume": 0.25
+  },
+  "notification": {
+    "label": "Notification",
+    "queries": [
+      "notification",
+      "notification ding",
+      "message notification",
+      "ui notification"
+    ],
+    "seconds": [0.15, 2.5],
+    "volume": 0.12
+  }
+}
