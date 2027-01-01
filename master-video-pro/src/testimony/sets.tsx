@@ -919,7 +919,7 @@ const Client = () => {
       <Say
         k="direct"
         from={at(42.66)}
-        size={0.57}
+        size={0.49}
         position={[0, -1.3, 1]}
         depth={0.2}
       />
