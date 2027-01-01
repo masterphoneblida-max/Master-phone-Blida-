@@ -9,8 +9,10 @@
   },
   "private": true,
   "dependencies": {
+    "@remotion/captions": "4.0.553",
     "@remotion/cli": "4.0.553",
     "@remotion/fonts": "4.0.553",
+    "@remotion/media": "4.0.553",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.553"
@@ -28,7 +30,8 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "render": "remotion render MasterPhoneBlida out/master-phone-blida.mp4"
+    "render": "remotion render MasterPhoneBlida out/master-phone-blida.mp4",
+    "render:honor": "remotion render HonorTestimonial out/honor-magic-8-pro.mp4"
   },
   "allowScripts": {
     "esbuild": false

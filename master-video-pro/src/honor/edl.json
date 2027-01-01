@@ -1,0 +1,128 @@
+[
+  {
+    "chapter": "hook",
+    "src": 18.5,
+    "frames": 169,
+    "from": 0
+  },
+  {
+    "chapter": "intro",
+    "src": 0.0,
+    "frames": 189,
+    "from": 169
+  },
+  {
+    "chapter": "exchange",
+    "src": 7.47,
+    "frames": 331,
+    "from": 358
+  },
+  {
+    "chapter": "topics",
+    "src": 24.14,
+    "frames": 44,
+    "from": 689
+  },
+  {
+    "chapter": "topics",
+    "src": 26.04,
+    "frames": 120,
+    "from": 733
+  },
+  {
+    "chapter": "place",
+    "src": 36.14,
+    "frames": 151,
+    "from": 853
+  },
+  {
+    "chapter": "place",
+    "src": 41.56,
+    "frames": 67,
+    "from": 1004
+  },
+  {
+    "chapter": "bought",
+    "src": 45.31,
+    "frames": 60,
+    "from": 1071
+  },
+  {
+    "chapter": "bought",
+    "src": 47.64,
+    "frames": 60,
+    "from": 1131
+  },
+  {
+    "chapter": "bought",
+    "src": 49.85,
+    "frames": 90,
+    "from": 1191
+  },
+  {
+    "chapter": "bought",
+    "src": 53.36,
+    "frames": 50,
+    "from": 1281
+  },
+  {
+    "chapter": "global",
+    "src": 64.03,
+    "frames": 74,
+    "from": 1331
+  },
+  {
+    "chapter": "global",
+    "src": 66.67,
+    "frames": 61,
+    "from": 1405
+  },
+  {
+    "chapter": "keyboard",
+    "src": 71.07,
+    "frames": 256,
+    "from": 1466
+  },
+  {
+    "chapter": "world",
+    "src": 82.91,
+    "frames": 91,
+    "from": 1722
+  },
+  {
+    "chapter": "review",
+    "src": 91.27,
+    "frames": 306,
+    "from": 1813
+  },
+  {
+    "chapter": "review",
+    "src": 101.54,
+    "frames": 70,
+    "from": 2119
+  },
+  {
+    "chapter": "gift",
+    "src": 104.0,
+    "frames": 127,
+    "from": 2189
+  },
+  {
+    "chapter": "gift",
+    "src": 108.23,
+    "frames": 138,
+    "from": 2316
+  },
+  {
+    "chapter": "bye",
+    "src": 134.63,
+    "frames": 162,
+    "from": 2454
+  },
+  {
+    "chapter": "bye",
+    "src": 158.88,
+    "frames": 100,
+    "from": 2616
+  }
+]
