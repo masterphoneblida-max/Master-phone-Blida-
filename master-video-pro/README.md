@@ -39,7 +39,7 @@ Each file's licence is checked again on Openverse before it is downloaded.
 - Searches and levels per effect: `scripts/openverse-effects.json`
 - Records (source, creator, licence, link, credit line): `src/openverse/sfx.json` and `src/openverse/images.json`
 - Credits to copy into the video description: `public/sfx/openverse/CREDITS.md` and `public/images/openverse/CREDITS.md`. CC BY and CC BY-SA need this credit.
-- Optional: `OPENVERSE_TOKEN` for a higher rate limit.
+- Rate limit: anonymous searches run out fast on shared cloud and GitHub addresses. Register once at https://api.openverse.org/v1/#tag/auth, then set `OPENVERSE_CLIENT_ID` and `OPENVERSE_CLIENT_SECRET` (as repository secrets for the GitHub Action, or as environment variables).
 
 If the cloud session's network blocks `api.openverse.org`, run the GitHub Action **Openverse sound effects**
 (`.github/workflows/openverse.yml`): it runs on pull requests that change these scripts and from the Actions tab,

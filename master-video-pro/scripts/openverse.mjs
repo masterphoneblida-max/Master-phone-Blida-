@@ -125,10 +125,39 @@ export const pickSound = (results, query, window, exclude = new Set()) =>
 
 // ---------------------------------------------------------------- HTTP
 
+let token = process.env.OPENVERSE_TOKEN;
+
+/**
+ * Anonymous use is throttled hard (shared cloud and CI addresses run out fast).
+ * With OPENVERSE_CLIENT_ID and OPENVERSE_CLIENT_SECRET (from registering at
+ * https://api.openverse.org/v1/#tag/auth) a token is fetched once per run.
+ */
+const authorize = async (fetchImpl) => {
+  const id = process.env.OPENVERSE_CLIENT_ID;
+  const secret = process.env.OPENVERSE_CLIENT_SECRET;
+  if (token || !id || !secret) return;
+  const res = await fetchImpl(`${API}/auth_tokens/token/`, {
+    method: "POST",
+    headers: {
+      "User-Agent": UA,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({
+      grant_type: "client_credentials",
+      client_id: id,
+      client_secret: secret,
+    }),
+  });
+  if (!res.ok)
+    throw new Error(
+      `Openverse token request failed (${res.status}); check OPENVERSE_CLIENT_ID and OPENVERSE_CLIENT_SECRET`,
+    );
+  token = (await res.json()).access_token;
+};
+
 const headers = () => {
   const h = { "User-Agent": UA, Accept: "application/json" };
-  if (process.env.OPENVERSE_TOKEN)
-    h.Authorization = `Bearer ${process.env.OPENVERSE_TOKEN}`;
+  if (token) h.Authorization = `Bearer ${token}`;
   return h;
 };
 
@@ -139,6 +168,7 @@ export const get = async (path, params = {}, fetchImpl = fetch) => {
   for (let attempt = 0; ; attempt++) {
     let res;
     try {
+      await authorize(fetchImpl);
       res = await fetchImpl(url, { headers: headers() });
     } catch (err) {
       const cause = err?.cause?.code || err?.cause?.message || err.message;
@@ -146,9 +176,15 @@ export const get = async (path, params = {}, fetchImpl = fetch) => {
         `Cannot reach ${url.host} (${cause}). If this runs behind a proxy, ${url.host} must be allowed.`,
       );
     }
-    if (res.status === 429 && attempt < 3) {
+    if (res.status === 429) {
       const wait = Number(res.headers.get("retry-after") ?? 5);
-      await new Promise((r) => setTimeout(r, Math.min(wait, 60) * 1000));
+      if (attempt >= 3 || wait > 120) {
+        throw new Error(
+          `Openverse rate limit reached (free again in ${Math.round(wait / 60)} min). ` +
+            "Set OPENVERSE_CLIENT_ID and OPENVERSE_CLIENT_SECRET (register at https://api.openverse.org/v1/#tag/auth) for a higher limit.",
+        );
+      }
+      await new Promise((r) => setTimeout(r, wait * 1000));
       continue;
     }
     if (!res.ok)
@@ -165,7 +201,6 @@ export const searchAudio = (q, fetchImpl) =>
     {
       q,
       license: ALLOWED_LICENSES.join(","),
-      category: "sound_effect",
       mature: false,
       page_size: 20,
     },
@@ -299,77 +334,88 @@ const sfx = async (names, dryRun) => {
   const ffmpeg = hasFfmpeg();
   if (!dryRun) mkdirSync(SFX_DIR, { recursive: true });
   const failures = [];
-  for (const name of todo) {
-    const effect = effects[name];
-    if (!effect)
-      throw new Error(
-        `Unknown effect "${name}". Known: ${Object.keys(effects).join(", ")}`,
-      );
-    const window = effect.seconds;
-    let chosen;
-    const tried = new Set();
-    for (const q of effect.queries) {
-      const { results = [] } = await searchAudio(q, undefined);
-      // Try the best few until one passes the licence re-check and downloads.
-      for (let i = 0; i < 3 && !chosen; i++) {
-        const pick = pickSound(results, q, window, tried);
-        if (!pick) break;
-        tried.add(pick.id);
+  try {
+    for (const name of todo) {
+      const effect = effects[name];
+      if (!effect)
+        throw new Error(
+          `Unknown effect "${name}". Known: ${Object.keys(effects).join(", ")}`,
+        );
+      const window = effect.seconds;
+      let chosen;
+      const tried = new Set();
+      for (const q of effect.queries) {
+        let results = [];
         try {
-          chosen = { item: await verify("audio", pick), query: q };
+          ({ results = [] } = await searchAudio(q, undefined));
         } catch (err) {
+          if (/rate limit/.test(err.message)) throw err;
           console.warn(`  ${name}: ${err.message}`);
+          continue;
         }
+        // Try the best few until one passes the licence re-check and downloads.
+        for (let i = 0; i < 3 && !chosen; i++) {
+          const pick = pickSound(results, q, window, tried);
+          if (!pick) break;
+          tried.add(pick.id);
+          try {
+            chosen = { item: await verify("audio", pick), query: q };
+          } catch (err) {
+            console.warn(`  ${name}: ${err.message}`);
+          }
+        }
+        if (chosen) break;
       }
-      if (chosen) break;
-    }
-    if (!chosen) {
-      failures.push(name);
-      console.warn(`✗ ${effect.label}: no commercial-use sound effect found`);
-      continue;
-    }
-    const { item, query } = chosen;
-    console.log(
-      `✓ ${effect.label} ← “${item.title}” by ${item.creator} (${licenseName(item)}, ${(item.duration / 1000).toFixed(2)} s, query “${query}”)`,
-    );
-    if (dryRun) continue;
+      if (!chosen) {
+        failures.push(name);
+        console.warn(`✗ ${effect.label}: no commercial-use sound effect found`);
+        continue;
+      }
+      const { item, query } = chosen;
+      console.log(
+        `✓ ${effect.label} ← “${item.title}” by ${item.creator} (${licenseName(item)}, ${(item.duration / 1000).toFixed(2)} s, query “${query}”)`,
+      );
+      if (dryRun) continue;
 
-    const ext = (
-      item.filetype ||
-      new URL(item.url).pathname.split(".").pop() ||
-      "mp3"
-    ).toLowerCase();
-    const raw = join(SFX_DIR, `${name}.source.${ext}`);
-    await download(item.url, raw);
-    let file = `${name}.${ext}`;
-    let info = { durationMs: item.duration, peakMs: 0 };
-    if (ffmpeg) {
-      file = `${name}.wav`;
-      toWav(raw, join(SFX_DIR, file), Math.min(window[1] * 1.5, 6));
-      info = wavInfo(join(SFX_DIR, file));
-      execFileSync("rm", ["-f", raw]);
-    } else {
-      execFileSync("mv", [raw, join(SFX_DIR, file)]);
-      console.warn(
-        "  FFmpeg missing: kept the original file, untrimmed, peak at its start.",
+      const ext = (
+        item.filetype ||
+        new URL(item.url).pathname.split(".").pop() ||
+        "mp3"
+      ).toLowerCase();
+      const raw = join(SFX_DIR, `${name}.source.${ext}`);
+      await download(item.url, raw);
+      let file = `${name}.${ext}`;
+      let info = { durationMs: item.duration, peakMs: 0 };
+      if (ffmpeg) {
+        file = `${name}.wav`;
+        toWav(raw, join(SFX_DIR, file), Math.min(window[1] * 1.5, 6));
+        info = wavInfo(join(SFX_DIR, file));
+        execFileSync("rm", ["-f", raw]);
+      } else {
+        execFileSync("mv", [raw, join(SFX_DIR, file)]);
+        console.warn(
+          "  FFmpeg missing: kept the original file, untrimmed, peak at its start.",
+        );
+      }
+      manifest.effects[name] = {
+        label: effect.label,
+        file: `sfx/openverse/${file}`,
+        volume: effect.volume,
+        ...info,
+        ...record(item),
+      };
+    }
+  } finally {
+    // Keep what was fetched even when a later search fails.
+    if (!dryRun) {
+      manifest.updated = new Date().toISOString();
+      writeJson(SFX_MANIFEST, manifest);
+      writeCredits(
+        SFX_DIR,
+        "Sound effect credits",
+        Object.entries(manifest.effects).map(([, r]) => [r.label, r]),
       );
     }
-    manifest.effects[name] = {
-      label: effect.label,
-      file: `sfx/openverse/${file}`,
-      volume: effect.volume,
-      ...info,
-      ...record(item),
-    };
-  }
-  if (!dryRun) {
-    manifest.updated = new Date().toISOString();
-    writeJson(SFX_MANIFEST, manifest);
-    writeCredits(
-      SFX_DIR,
-      "Sound effect credits",
-      Object.entries(manifest.effects).map(([, r]) => [r.label, r]),
-    );
   }
   if (failures.length) process.exitCode = 1;
 };

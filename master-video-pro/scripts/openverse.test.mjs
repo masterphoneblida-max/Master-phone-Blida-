@@ -90,7 +90,7 @@ test("credit falls back to title, creator, licence and source", () => {
   assert.equal(credit(item({ attribution: "Given" })), "Given");
 });
 
-test("search asks Openverse for commercial-use sound effects only", async () => {
+test("search asks Openverse for commercial-use, non-mature audio only", async () => {
   let asked;
   const fake = async (url) => {
     asked = url;
@@ -104,7 +104,7 @@ test("search asks Openverse for commercial-use sound effects only", async () => 
   assert.equal(data.results.length, 1);
   assert.equal(asked.pathname, "/v1/audio/");
   assert.equal(asked.searchParams.get("license"), "cc0,pdm,by,by-sa");
-  assert.equal(asked.searchParams.get("category"), "sound_effect");
+  assert.equal(asked.searchParams.get("mature"), "false");
 });
 
 test("a blocked host gives a clear message", async () => {
@@ -142,4 +142,17 @@ test("wavInfo finds length and peak", () => {
   const { durationMs, peakMs } = wavInfo(f);
   assert.ok(Math.abs(durationMs - 1000) < 5, String(durationMs));
   assert.ok(peakMs >= 380 && peakMs <= 480, String(peakMs));
+});
+
+test("a long rate-limit wait stops at once with a clear message", async () => {
+  const fake = async () => ({
+    ok: false,
+    status: 429,
+    headers: new Headers({ "retry-after": "36905" }),
+    text: async () => "",
+  });
+  await assert.rejects(
+    get("/audio/", {}, fake),
+    /rate limit reached .*OPENVERSE_CLIENT_ID/,
+  );
 });
