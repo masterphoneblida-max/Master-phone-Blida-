@@ -243,7 +243,7 @@ def check_result(stem, video, kept, fps, speech_rate=8000):
                       "sfx_wav_s": round(probe_duration(f"{stem}_sfx.wav"), 3)},
     }
     checks["durations"]["ok"] = (abs(checks["durations"]["final_s"] - checks["durations"]["video_s"]) <= frame * 1.5
-                                 and abs(checks["durations"]["sfx_wav_s"] - checks["durations"]["video_s"]) <= 0.1)
+                                 and abs(checks["durations"]["sfx_wav_s"] - checks["durations"]["video_s"]) <= frame)
     return resolved, cues, checks
 
 
@@ -276,9 +276,11 @@ def deliver(mix_stem, stem):
     res = json.loads(Path(f"{mix_stem}_resolved_cues.json").read_text(encoding="utf-8"))
     src = res.get("sfx_ducked") or f"{mix_stem}_sfx_track.wav"
     gain = (res.get("loudness") or {}).get("gain_db") or 0.0
+    dur = probe_duration(f"{stem}.mp4")
+    # padded to the film's length, so the WAV lines up with the MP4 from frame 0 to the last frame in any editor
     run(["ffmpeg", "-v", "error", "-y", "-nostdin", "-i", src, "-af",
-         f"volume={gain:.2f}dB,alimiter=limit=0.89:level=0:latency=1", "-c:a", "pcm_s24le", "-ar", "48000",
-         f"{stem}_sfx.wav"])
+         f"volume={gain:.2f}dB,alimiter=limit=0.89:level=0:latency=1,apad=whole_dur={dur:.3f}", "-t", f"{dur:.3f}",
+         "-c:a", "pcm_s24le", "-ar", "48000", f"{stem}_sfx.wav"])
     for suffix in ("_resolved_cues.json", "_cue_report.md"):
         shutil.copy(f"{mix_stem}{suffix}", f"{stem}{suffix}")
 
