@@ -107,7 +107,25 @@
       "sourceUrl": "https://freesound.org/people/yfjesse/sounds/235911",
       "openverseUrl": "https://api.openverse.org/v1/audio/63ef9260-41de-44ee-822a-fe6e91af2fd5/",
       "attribution": "\"Notification Sound\" by yfjesse is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/."
+    },
+    "impact": {
+      "label": "Cinematic Impact",
+      "file": "sfx/openverse/impact.wav",
+      "volume": 0.3,
+      "durationMs": 1993,
+      "peakMs": 33,
+      "id": "4eefa3d1-d85b-422a-91dc-3ae12ee26d03",
+      "title": "Deep Cinematic Impact",
+      "creator": "MeijstroAudio",
+      "creatorUrl": "https://freesound.org/people/MeijstroAudio",
+      "provider": "freesound",
+      "license": "by",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://freesound.org/people/MeijstroAudio/sounds/377303",
+      "openverseUrl": "https://api.openverse.org/v1/audio/4eefa3d1-d85b-422a-91dc-3ae12ee26d03/",
+      "attribution": "\"Deep Cinematic Impact\" by MeijstroAudio is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
     }
   },
-  "updated": "2027-01-01T13:20:03.835Z"
+  "updated": "2027-01-01T14:38:53.660Z"
 }
