@@ -5,7 +5,7 @@
 name: Sound design render
 
 on:
-  push:
+  pull_request:
     paths:
       - ".claude/skills/real-sfx/**"
       - "master-video-pro/scripts/sound-design*"
@@ -19,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sound-design-${{ github.ref_name }}
+  group: sound-design-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:

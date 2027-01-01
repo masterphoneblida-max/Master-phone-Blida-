@@ -362,6 +362,7 @@ const sfx = async (names, dryRun, missingOnly) => {
   const ffmpeg = hasFfmpeg();
   if (!dryRun) mkdirSync(SFX_DIR, { recursive: true });
   const failures = [];
+  let fetched = 0;
   try {
     for (const name of todo) {
       const effect = effects[name];
@@ -429,10 +430,12 @@ const sfx = async (names, dryRun, missingOnly) => {
         ...info,
         ...record(item),
       };
+      fetched += 1;
     }
   } finally {
-    // Keep what was fetched even when a later search fails.
-    if (!dryRun) {
+    // Keep what was fetched even when a later search fails. With nothing new,
+    // leave the files alone (no new timestamp, so no empty commit from the Action).
+    if (!dryRun && fetched) {
       manifest.updated = new Date().toISOString();
       writeJson(SFX_MANIFEST, manifest);
       writeCredits(
