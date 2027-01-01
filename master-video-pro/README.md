@@ -35,3 +35,14 @@ One camera flies through 14 three.js sets behind a red ribbon that ends in the s
 - Captions, word timings and set positions: `src/testimony/timeline.ts`. Camera: `camera.ts`. Sets: `sets.tsx`. Materials, phones, 3D lettering: `kit3d.tsx`.
 - New 3D words: edit `src/testimony/words.json`, then run `scripts/render-words.mjs` and `scripts/trace-shapes.py` to refresh `shapes.json` (the logo outline comes from the shop's logo video).
 - Needs, in `public/testimony/` (not committed): phone backs `honor.png`, `oneplus.png`, logo phones `logo-phones.png`, footage frames `honor/0001.jpg` to `0240.jpg`, and the library effects in `sfx/`.
+
+## Reseau paper and studio film
+
+A cut-paper magazine collage mixed with a three.js product studio. Each idea gets its own colour family (`TONE` in `src/reseau/timeline.ts`) and its own object.
+
+- `python3 scripts/prepare.py SOURCE.mp4 reseau` - voice track from `scripts/cuts-reseau.json`; then clean it into `public/reseau/voice-clean.wav` (`highpass=f=75,afftdn=nr=9`)
+- `python3 scripts/reseau-assets.py WORK_DIR`, then `node scripts/render-box.mjs` - paper, cutouts, phone back and box textures
+- `python3 scripts/mix-reseau.py` - places the sound effects and ducks them under the voice (`fx_mix.py` is the reusable mixer)
+- `npm run render:reseau` - render `out/reseau.mp4`
+- Scenes: `src/reseau/scenes.tsx`. Paper, torn edges, cutouts, words, transitions: `kit.tsx`. 3D studio, phone and box: `studio.tsx`.
+- Needs `public/reseau/` (not committed: customer footage and library effects).

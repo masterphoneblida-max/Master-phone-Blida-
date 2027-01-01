@@ -37,7 +37,8 @@
     "render": "remotion render MasterPhoneBlida out/master-phone-blida.mp4",
     "render:honor": "remotion render HonorTestimonial out/honor-magic-8-pro.mp4",
     "render:magic6": "remotion render Magic6 out/honor-magic-6-pro.mp4",
-    "render:testimony": "remotion render Testimony out/testimony.mp4 --gl=swangle"
+    "render:testimony": "remotion render Testimony out/testimony.mp4 --gl=swangle",
+    "render:reseau": "remotion render Reseau out/reseau.mp4 --gl=swangle"
   },
   "allowScripts": {
     "esbuild": false

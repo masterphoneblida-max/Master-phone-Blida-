@@ -4,6 +4,11 @@ import { END_FRAMES, TALK_FRAMES } from "./honor/timeline";
 import { Magic6 } from "./magic6/Magic6";
 import { END_FRAMES as MAGIC6_END, talkFrames } from "./magic6/timeline";
 import { MasterPhoneBlida } from "./MasterPhoneBlida";
+import { Reseau } from "./reseau/Reseau";
+import {
+  END_FRAMES as RESEAU_END,
+  talkFrames as reseauTalk,
+} from "./reseau/timeline";
 import { Testimony } from "./testimony/Testimony";
 import {
   END_FRAMES as TESTIMONY_END,
@@ -42,6 +47,14 @@ export const RemotionRoot: React.FC = () => {
         id="Testimony"
         component={Testimony}
         durationInFrames={testimonyTalk + TESTIMONY_END}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Reseau"
+        component={Reseau}
+        durationInFrames={reseauTalk + RESEAU_END}
         fps={30}
         width={1080}
         height={1920}

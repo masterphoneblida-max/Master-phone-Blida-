@@ -31,3 +31,25 @@ for (const weight of ["700", "900"] as const) {
     unicodeRange: "U+0000-00FF, U+2000-200B, U+2012-206F",
   });
 }
+
+/** Alexandria: wide modern display. Amiri: classic serif for contrast. */
+export const ALEX = "MasterAlex";
+export const AMIRI = "MasterAmiri";
+const LATIN = "U+0000-00FF, U+2000-200B, U+2012-206F";
+for (const [family, file, weight] of [
+  [ALEX, "alexandria", "300"],
+  [ALEX, "alexandria", "900"],
+  [AMIRI, "amiri", "700"],
+]) {
+  for (const [set, unicodeRange] of [
+    ["arabic", AR],
+    ["latin", LATIN],
+  ]) {
+    loadFont({
+      family,
+      url: staticFile(`fonts/${file}-${set}-${weight}-normal.woff2`),
+      weight,
+      unicodeRange,
+    });
+  }
+}

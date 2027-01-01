@@ -1,0 +1,98 @@
+[
+  {
+    "chapter": "hook",
+    "src": 29.78,
+    "frames": 86,
+    "from": 0
+  },
+  {
+    "chapter": "intro",
+    "src": 0.05,
+    "frames": 88,
+    "from": 86
+  },
+  {
+    "chapter": "minute",
+    "src": 3.32,
+    "frames": 39,
+    "from": 174
+  },
+  {
+    "chapter": "king",
+    "src": 5.16,
+    "frames": 68,
+    "from": 213
+  },
+  {
+    "chapter": "ask",
+    "src": 18.26,
+    "frames": 40,
+    "from": 281
+  },
+  {
+    "chapter": "swap",
+    "src": 20.17,
+    "frames": 145,
+    "from": 321
+  },
+  {
+    "chapter": "signal",
+    "src": 89.76,
+    "frames": 49,
+    "from": 466
+  },
+  {
+    "chapter": "people",
+    "src": 91.84,
+    "frames": 61,
+    "from": 515
+  },
+  {
+    "chapter": "cups",
+    "src": 94.06,
+    "frames": 49,
+    "from": 576
+  },
+  {
+    "chapter": "proof",
+    "src": 97.93,
+    "frames": 51,
+    "from": 625
+  },
+  {
+    "chapter": "take",
+    "src": 99.63,
+    "frames": 50,
+    "from": 676
+  },
+  {
+    "chapter": "thanks",
+    "src": 101.31,
+    "frames": 56,
+    "from": 726
+  },
+  {
+    "chapter": "tag",
+    "src": 66.03,
+    "frames": 91,
+    "from": 782
+  },
+  {
+    "chapter": "pen",
+    "src": 112.84,
+    "frames": 149,
+    "from": 873
+  },
+  {
+    "chapter": "bye",
+    "src": 123.59,
+    "frames": 25,
+    "from": 1022
+  },
+  {
+    "chapter": "bye",
+    "src": 124.63,
+    "frames": 32,
+    "from": 1047
+  }
+]
