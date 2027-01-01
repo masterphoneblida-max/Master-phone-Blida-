@@ -65,3 +65,30 @@ import { SfxTrack, snapToWord, speechFromPages } from "../lib/sfx";
 - Over speech, effects drop to half their level (`duck`, about -6 dB), with a short ramp. The voice always plays at full level.
 - An effect with no Openverse file uses the built-in synthesized sound, so renders never break.
 - Preview all seven: `npx remotion render SfxDemo out/sfx-demo.mp4`.
+
+## Automatic sound design (Real SFX)
+
+New montages get their effects from the [Real SFX](https://clipwing.pro/skills/real-sfx) skill, installed in
+`../.claude/skills/real-sfx`: real recorded sounds from `public/sfx/openverse`, placed on the exact frame, ducked
+under the voice, with the final MP4 and a separate effects WAV. Needs Python 3 and FFmpeg only.
+
+- Sound moments: `src/lib/cues.ts` (`price`, `info`, `move`, `transition`, `camera`, `spec`, `pop`, `notify`,
+  `glitch`). Example: `src/sounddesign/cues.ts`, used by the `SoundDesignDemo` composition.
+- `node scripts/export-cues.mjs MODULE.ts EXPORT out/NAME.cues.json` - write the moments to JSON
+- `python3 scripts/sound-design.py out/NAME.mp4 out/NAME.cues.json --out out/NAME-final [--no-voice] [--plan]` -
+  the film must be rendered without `SfxTrack`. Writes `NAME-final.mp4`, `NAME-final_sfx.wav`,
+  `NAME-final_credits.md`, `NAME-final_report.json`, the cue report and the critique.
+- What each moment becomes: price → Cinematic Impact; info → a lighter impact; move and transition → whoosh;
+  camera → Camera Shutter; spec → a short digital step (uisfx sci-fi, CC0) on a rising pitch ladder; pop, notify,
+  glitch → their own sounds.
+- Layering: at most 2 sounds start within 0.3 s and one impact per second (the less important moment is dropped
+  and listed). Repeats change pitch, so the same sound never plays twice in a row at the same pitch.
+- Voice: effects are ducked by a sidechain keyed on the voice band (Real SFX `--voice-safe`). The script checks that
+  over speech every effect stays at least 3 dB under the voice, and ducks deeper, then lowers the effects, until it
+  does. Impacts lose their sub under 140 Hz when there is a voice. The voice itself is never changed.
+- Checks in `_report.json`: frame accuracy (anchor within half a frame), voice protection, no clipping, no repeats,
+  durations.
+- `npm run test:sfx` - offline tests plus a full run on a test film made by FFmpeg (no footage)
+- `npm run sfx:demo` - render `SoundDesignDemo`, then add its sound design
+- `catalog.json` in `public/sfx/openverse` is rewritten from `src/openverse/sfx.json` on each run: it tells Real
+  SFX what each file is.

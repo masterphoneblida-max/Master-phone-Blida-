@@ -9,3 +9,6 @@ out
 # Customer footage and audio stay out of GitHub.
 public/honor
 public/magic6
+
+# Python caches of scripts/sound-design.py
+__pycache__

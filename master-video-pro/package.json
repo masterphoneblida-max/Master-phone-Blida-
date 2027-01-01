@@ -32,7 +32,10 @@
     "lint": "eslint src && tsc",
     "render": "remotion render MasterPhoneBlida out/master-phone-blida.mp4",
     "render:honor": "remotion render HonorTestimonial out/honor-magic-8-pro.mp4",
-    "render:magic6": "remotion render Magic6 out/honor-magic-6-pro.mp4"
+    "render:magic6": "remotion render Magic6 out/honor-magic-6-pro.mp4",
+    "cues:demo": "node scripts/export-cues.mjs src/sounddesign/cues.ts DEMO_CUES out/sound-design-demo.cues.json",
+    "sfx:demo": "remotion render SoundDesignDemo out/sound-design-demo.mp4 --enforce-audio-track && npm run cues:demo && python3 scripts/sound-design.py out/sound-design-demo.mp4 out/sound-design-demo.cues.json --out out/sound-design-demo-final --no-voice",
+    "test:sfx": "npm run cues:demo && python3 scripts/sound-design.test.py && python3 scripts/sound-design-test-film.py out/sound-design-demo.cues.json out/sound-design-test.mp4 && python3 scripts/sound-design.py out/sound-design-test.mp4 out/sound-design-demo.cues.json --out out/sound-design-test-final"
   },
   "allowScripts": {
     "esbuild": false

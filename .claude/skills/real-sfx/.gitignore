@@ -1,0 +1,10 @@
+# Made on each machine by build_index.py, listen.py and the runs: not part of the skill.
+library_index.json
+ambience_steady.json
+taste.json
+vendor/venv/
+vendor/venv-audiolm/
+vendor/models/
+__pycache__/
+work/
+result/
