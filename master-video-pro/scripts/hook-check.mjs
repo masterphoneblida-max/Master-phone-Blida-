@@ -6,8 +6,11 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
 
-const id = process.argv[2];
-if (!id) throw new Error("usage: node scripts/hook-check.mjs COMPOSITION");
+const [, , id, film] = process.argv;
+if (!id)
+  throw new Error(
+    "usage: node scripts/hook-check.mjs COMPOSITION [FINISHED.mp4]",
+  );
 const dir = `out/hook-${id}`;
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
@@ -17,18 +20,37 @@ const run = (cmd, args) => {
     throw new Error(`${cmd}: ${(r.stderr + r.stdout).slice(-1500)}`);
   return r.stderr + r.stdout;
 };
-run("npx", [
-  "remotion",
-  "render",
-  id,
-  `${dir}/hook.mp4`,
-  "--frames=0-89",
-  "--gl=swangle",
-  "--concurrency=4",
-  "--crf=13",
-  "--muted",
-  "--log=error",
-]);
+if (film)
+  run("ffmpeg", [
+    "-v",
+    "error",
+    "-y",
+    "-i",
+    film,
+    "-frames:v",
+    "90",
+    "-an",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "13",
+    `${dir}/hook.mp4`,
+  ]);
+else
+  run("npx", [
+    "remotion",
+    "render",
+    id,
+    `${dir}/hook.mp4`,
+    "--frames=0-89",
+    "--gl=swangle",
+    "--concurrency=4",
+    "--crf=13",
+    "--muted",
+    "--log=error",
+    // heavy 3D openings need a long first frame
+    "--timeout=150000",
+  ]);
 run("ffmpeg", [
   "-v",
   "error",

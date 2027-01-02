@@ -55,7 +55,7 @@ Stills first, at every event and every join. Then `node scripts/render-long.mjs 
 ## 8. QUALITY CONTROL
 All of these, every time:
 1. Add the film to `src/cinema360/films.ts`. Repeated worlds, joins, guide or colour order stop the render.
-2. `npm run hook:check -- ID`, then look at the 90 frames.
+2. `npm run hook:check -- ID out/film.mp4` (or without the file, before the full render), then look at the 90 frames.
 3. `npm run lint`.
 4. `npm run cinema:check -- out/film.mp4 public/film/voice-clean.wav`, then look at the whole sheet and at frames from every scene in full size.
 5. By eye: Arabic joined and in the right direction, no text over text, nothing cropped while it is being read, product undistorted, no IMEI or customer data in any frame, no number that was not spoken.
