@@ -46,3 +46,14 @@ A cut-paper magazine collage mixed with a three.js product studio. Each idea get
 - `npm run render:reseau` - render `out/reseau.mp4`
 - Scenes: `src/reseau/scenes.tsx`. Paper, torn edges, cutouts, words, transitions: `kit.tsx`. 3D studio, phone and box: `studio.tsx`.
 - Needs `public/reseau/` (not committed: customer footage and library effects).
+
+## Monolith cinematic film
+
+The phone as a monument: every idea is one three.js world with one key light and one colour of air.
+
+- `python3 scripts/prepare.py SOURCE.mp4 monolith` - voice track from `scripts/cuts-monolith.json`; cleaned copy goes to `public/monolith/voice-clean.wav`
+- `python3 scripts/monolith-assets.py FRAME.png`, then `node scripts/monolith-print.mjs` - HONOR 200 Pro back textures from a clean video frame
+- `python3 scripts/mix-monolith.py` - sound effects on the cues, ducked under the voice
+- `npm run render:monolith` - render `out/monolith.mp4`
+- Reusable parts: `world.tsx` (camera, light, mirror floor, phone, person, 3D words, dust), `film.tsx` (focus-pull words, motion-blurred camera moves, phone and lens masks, grain). Scenes: `scenes.tsx`.
+- Needs `public/monolith/` (not committed: footage, textures, library effects).

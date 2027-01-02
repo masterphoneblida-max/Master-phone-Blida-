@@ -53,3 +53,24 @@ for (const [family, file, weight] of [
     });
   }
 }
+
+/** El Messiri: cinematic title face. Plex: quiet companion for the running line. */
+export const TITLE = "MasterMessiri";
+export const PLEX = "MasterPlex";
+for (const [family, file, weight] of [
+  [TITLE, "el-messiri", "700"],
+  [PLEX, "plex", "300"],
+  [PLEX, "plex", "500"],
+]) {
+  for (const [set, unicodeRange] of [
+    ["arabic", AR],
+    ["latin", LATIN],
+  ]) {
+    loadFont({
+      family,
+      url: staticFile(`fonts/${file}-${set}-${weight}-normal.woff2`),
+      weight,
+      unicodeRange,
+    });
+  }
+}

@@ -4,6 +4,11 @@ import { END_FRAMES, TALK_FRAMES } from "./honor/timeline";
 import { Magic6 } from "./magic6/Magic6";
 import { END_FRAMES as MAGIC6_END, talkFrames } from "./magic6/timeline";
 import { MasterPhoneBlida } from "./MasterPhoneBlida";
+import { Monolith } from "./monolith/Monolith";
+import {
+  END_FRAMES as MONOLITH_END,
+  talkFrames as monolithTalk,
+} from "./monolith/timeline";
 import { Reseau } from "./reseau/Reseau";
 import {
   END_FRAMES as RESEAU_END,
@@ -55,6 +60,14 @@ export const RemotionRoot: React.FC = () => {
         id="Reseau"
         component={Reseau}
         durationInFrames={reseauTalk + RESEAU_END}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Monolith"
+        component={Monolith}
+        durationInFrames={monolithTalk + MONOLITH_END}
         fps={30}
         width={1080}
         height={1920}
