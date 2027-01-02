@@ -128,18 +128,18 @@ const Glass: React.FC = () => {
     544,
     (g) => {
       const l = g.createLinearGradient(0, 0, 0, 544);
-      l.addColorStop(0, "#FF9A2B");
-      l.addColorStop(0.35, "#F8741A");
-      l.addColorStop(0.75, "#EC5206");
-      l.addColorStop(1, "#FFB52E");
+      l.addColorStop(0, "#C24405");
+      l.addColorStop(0.35, "#C44206");
+      l.addColorStop(0.75, "#A02F02");
+      l.addColorStop(1, "#DE6E0C");
       g.fillStyle = l;
       g.fillRect(0, 0, 256, 544);
       for (let i = 0; i < 26; i++) {
         const x = r(i, 1.3) * 256;
         const y = r(i, 2.9) * 544;
         const s = g.createRadialGradient(x, y, 0, x, y, 70);
-        s.addColorStop(0, "rgba(255,170,60,.3)");
-        s.addColorStop(1, "rgba(255,170,60,0)");
+        s.addColorStop(0, "rgba(240,120,20,.24)");
+        s.addColorStop(1, "rgba(240,120,20,0)");
         g.fillStyle = s;
         g.fillRect(0, 0, 256, 544);
       }
@@ -153,8 +153,8 @@ const Glass: React.FC = () => {
       // frost: feathers that start at the rim and point inwards
       g.clearRect(0, 0, 512, 1086);
       for (const [x0, y0, x1, y1] of [
-        [0, 0, 80, 0],
-        [512, 0, 432, 0],
+        [0, 0, 46, 0],
+        [512, 0, 466, 0],
         [0, 0, 0, 80],
         [0, 1086, 0, 990],
       ]) {
@@ -317,7 +317,7 @@ const Glass: React.FC = () => {
         <meshPhysicalMaterial
           color="#ffffff"
           transparent
-          opacity={0.045}
+          opacity={0.02}
           roughness={0.03}
           clearcoat={1}
           depthWrite={false}
