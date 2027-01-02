@@ -9,6 +9,11 @@ Remotion video studio for MASTER PHONE BLIDA, run from Claude Code cloud session
 Composition: `src/MasterPhoneBlida.tsx`. Put photos, clips and audio in `public/`.
 Rendered videos in `out/` are not committed.
 
+## MASTER PSYCHO HOOK ENGINE
+
+The default opening for new videos: a scene lived through the eyes of the customer. See `PSYCHO_HOOK_ENGINE.md`.
+The HONOR 200 Pro film has two openings in `src/monolith/openings/`: `smile` (in use) and `trapdoor`. To switch, change the `Hook` import in `src/monolith/scenes.tsx` and the last call of the openings in `scripts/mix-monolith.py`; `trapdoor` enters the film with the `gate` move, `smile` with `turn`.
+
 ## MASTER HOOK ENGINE
 
 Every new video gets its own three-second opening: see `HOOK_ENGINE.md`. Check one with `npm run hook:check -- Monolith`.

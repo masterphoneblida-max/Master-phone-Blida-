@@ -1,0 +1,115 @@
+import { definePsychoHook, type Scenario } from "../../hook-engine/psycho";
+
+const s = (
+  device: string,
+  hook: string,
+  scene: string,
+  customer: string,
+  [stop, link, fresh, clear, noise]: readonly [
+    number,
+    number,
+    number,
+    number,
+    number,
+  ],
+): Scenario => ({
+  device,
+  hook,
+  scene,
+  customer,
+  stop,
+  link,
+  fresh,
+  clear,
+  noise,
+});
+
+export const smileHook = definePsychoHook({
+  film: "monolith, psycho opening",
+  source:
+    "First sentence of the speech: what drops the morale of the Algerian customer most, when they buy a phone and find these things in it",
+  scenarios: [
+    s(
+      "falling smile",
+      "علاش طاحت الضحكة؟",
+      "A faceless customer has only a big smile; it comes loose, hits the shop glass and bounces back upside down",
+      "Feels their own disappointment before understanding it, and wants the reason",
+      [5, 5, 5, 5, 1],
+    ),
+    s(
+      "role reversal",
+      "شكون يشري في شكون؟",
+      "Giant phones shop in an aisle where customers stand on the shelf",
+      "Surprising and funny, but not what the speech is about",
+      [5, 3, 5, 4, 1],
+    ),
+    s(
+      "phone is an eye",
+      "علاش راه يشوف فيك؟",
+      "The camera of a phone on display follows the customer like an eye",
+      "A little scary; suggests spying, which the film never says",
+      [5, 2, 4, 4, 2],
+    ),
+    s(
+      "melting hand",
+      "واش راه يصرا فيدّك؟",
+      "Seen from the customer: the phone softens and drips through the fingers",
+      "Strong picture, but only the heat is explained",
+      [5, 3, 4, 4, 3],
+    ),
+    s(
+      "frozen shop",
+      "علاش سكت قاع المحل؟",
+      "The customer touches a phone and everyone in the shop stops",
+      "Intriguing, slow to read without sound",
+      [3, 3, 4, 3, 1],
+    ),
+    s(
+      "two doors",
+      "تدّيه ولّا تخلّيه؟",
+      "The shop splits into a warm half and a cold half with the customer between them",
+      "Everyone knows this moment, the picture is familiar",
+      [3, 4, 3, 5, 1],
+    ),
+    s(
+      "endless box",
+      "واش كاين في القاع؟",
+      "Inside the box is a box, then another, and the customer falls through them",
+      "Good question, close to the box scene that follows",
+      [4, 4, 3, 4, 2],
+    ),
+    s(
+      "shadow tells the truth",
+      "شوف الظل مليح",
+      "A beautiful phone throws the shadow of something broken",
+      "Clever, but small on a phone screen",
+      [3, 4, 4, 3, 1],
+    ),
+    s(
+      "deflating customer",
+      "وين راحت الفرحة؟",
+      "The customer walks in as a balloon and loses air at the counter",
+      "Clear and light, more comic than cinematic",
+      [4, 4, 4, 5, 2],
+    ),
+    s(
+      "mirror screen",
+      "هذا أنت بعد شهر؟",
+      "The black screen reflects the customer, already tired of the phone",
+      "Personal, but it promises a story the film does not tell",
+      [4, 3, 4, 3, 1],
+    ),
+  ],
+  chosen: "falling smile",
+  gap: "واش شاف فيه؟",
+  answer: "الريزو",
+  arc: ["excited", "what the customer sees in the phone", "let down"],
+  moods: { before: "#FF8A24", after: "#16283C" },
+  questions: ["واش راه يصرا هنا؟", "واش شاف في التليفون؟"],
+  palette: {
+    name: "tangerine joy to ice doubt",
+    ground: "#16283C",
+    signal: "#FF8A24",
+    ink: "#140B06",
+  },
+});

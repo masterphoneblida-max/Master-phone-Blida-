@@ -5,14 +5,29 @@ at, start, TALK = timeline("monolith")
 D, cues = "public/monolith", []
 add = lambda f, *xs: cues.extend((x[0], f, *x[1:]) for x in xs)
 
-# the hook (src/monolith/hook.tsx): latch, trapdoor, dive, smash, lamps, lifted cloth
-latch, drop, smash, land = 15, at(.84), at(1.46), at(1.46) + 6
-add(1, ("tom", .5), ("synth/hit", .3))
-add(latch, ("door", .8, .5), ("click", .7), ("stone", .35, .4))
-add(drop + 2, ("box", .9, .7), ("thump", .8)); add(drop + 7, ("whoosh-deep", .8), ("wind", .45, .8))
-add(smash, ("stone", .9, 1.1), ("synth/hit", .9), ("boom", .5, 1.3)); add(land, ("thump", .7))
-for i in range(3): add(land + 3 + i * 4, ("click", .6), ("tom", .3 + i * .1))
-add(78, ("riser", .4))
+# openings (src/monolith/openings): one function each, only the one in use is called
+def trapdoor():
+    latch, drop, smash, land = 15, at(.84), at(1.46), at(1.46) + 6
+    add(1, ("tom", .5), ("synth/hit", .3))
+    add(latch, ("door", .8, .5), ("click", .7), ("stone", .35, .4))
+    add(drop + 2, ("box", .9, .7), ("thump", .8)); add(drop + 7, ("whoosh-deep", .8), ("wind", .45, .8))
+    add(smash, ("stone", .9, 1.1), ("synth/hit", .9), ("boom", .5, 1.3)); add(land, ("thump", .7))
+    for i in range(3): add(land + 3 + i * 4, ("click", .6), ("tom", .3 + i * .1))
+    add(78, ("riser", .4))
+
+
+def smile():
+    """Joy works loose, rings on the glass, the shop goes dark, then only the question is left."""
+    clang, dock = at(.84) + 1, at(1.46) + 10
+    add(1, ("tom", .4)); add(7, ("door", .4, .35)); add(13, ("whoosh-tick", .5)); add(17, ("synth/pop", .3))
+    add(21, ("whoosh-deep", .45, .5))
+    add(clang, ("synth/hit", .8), ("ring", .7, 1.2), ("ice", .8, .8), ("stone", .3, .4))
+    add(clang + 5, ("power", .7, 1.0)); add(clang + 14, ("whoosh-bend", .5))
+    add(dock, ("synth/pop", .7), ("thump", .6), ("tom", .35))
+    add(dock + 9, ("focus", .45, .7)); add(69, ("wind", .25, .6)); add(80, ("whoosh-metal", .35, .5), ("riser", .35))
+
+
+smile()
 # camera moves between worlds
 for s in ("buy", "chip", "fall", "price", "outro"): add(start(s) + 1, ("whoosh-bend", .55))
 for s in ("dull", "mercury", "city", "full"): add(start(s) + 1, ("whoosh-tick", .55))

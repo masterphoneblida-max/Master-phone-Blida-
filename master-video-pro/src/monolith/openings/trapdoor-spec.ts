@@ -1,4 +1,4 @@
-import { defineHook } from "../hook-engine/engine";
+import { defineHook } from "../../hook-engine/engine";
 
 const c = (
   text: string,

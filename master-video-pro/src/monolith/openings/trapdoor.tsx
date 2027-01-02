@@ -7,13 +7,13 @@ import {
   useCurrentFrame,
 } from "remotion";
 import * as THREE from "three";
-import { TITLE } from "../fonts";
-import { useTextTexture, Veil } from "../hook-engine/kit";
-import { rounded } from "../testimony/kit3d";
-import { Air, clamp, IN, mix, OUT, ramp, Say, shake, SOFT } from "./film";
-import { monolithHook } from "./hook-spec";
-import { at } from "./timeline";
-import { Box, Ground, Person, Solid, Specks, type V3, World } from "./world";
+import { TITLE } from "../../fonts";
+import { useTextTexture, Veil } from "../../hook-engine/kit";
+import { rounded } from "../../testimony/kit3d";
+import { Air, clamp, IN, mix, OUT, ramp, Say, shake, SOFT } from "../film";
+import { monolithHook } from "./trapdoor-spec";
+import { at } from "../timeline";
+import { Box, Ground, Person, Solid, Specks, type V3, World } from "../world";
 
 const { ground: DEEP, signal: YELLOW, ink: INK } = monolithHook.palette;
 /** The latch gives on the first beat change; the floor goes on the word "تهبط". */

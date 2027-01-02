@@ -1,6 +1,7 @@
-import { monolithHook } from "../monolith/hook-spec";
+import { smileHook } from "../monolith/openings/smile-spec";
+import { monolithHook } from "../monolith/openings/trapdoor-spec";
 import { assertDistinct } from "./engine";
 
-/** Every opening made with the engine. Add each new film here. */
-export const HOOKS = [monolithHook];
+/** Every opening made with the engines. Add each new one here. */
+export const HOOKS = [monolithHook, smileHook];
 assertDistinct(HOOKS);

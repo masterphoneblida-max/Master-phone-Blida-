@@ -183,7 +183,15 @@ export const Finish: React.FC = () => {
   );
 };
 
-export type Move = "cut" | "down" | "up" | "push" | "phone" | "lens" | "gate";
+export type Move =
+  | "cut"
+  | "down"
+  | "up"
+  | "push"
+  | "phone"
+  | "lens"
+  | "gate"
+  | "turn";
 /** Scene change as one continuous camera move, with real directional blur. */
 export const Shot: React.FC<{
   readonly from: number;
@@ -243,6 +251,13 @@ export const Shot: React.FC<{
     const y0 = mix(1240, 960, p);
     clip = `inset(${y0 - h / 2}px ${540 - w / 2}px ${1920 - y0 - h / 2}px ${540 - w / 2}px round ${w * 0.11}px)`;
   }
+  // A phone turning its screen to us: a sliver of light, then the next world.
+  if (enter === "turn" && f < from + 10) {
+    const p = interpolate(f, [from, from + 10], [0, 1], clamp);
+    const h = mix(1500, 3300, p ** 2.4);
+    const w = (h / 2.15) * interpolate(p, [0, 0.55], [0.02, 1], clamp);
+    clip = `inset(${960 - h / 2}px ${540 - w / 2}px ${960 - h / 2}px ${540 - w / 2}px round ${w * 0.11}px)`;
+  }
   if (enter === "lens" && f < from + 11) {
     const p = interpolate(f, [from - 7, from + 9], [0, 1], {
       ...clamp,
@@ -250,7 +265,10 @@ export const Shot: React.FC<{
     });
     clip = `circle(${p * p * 1150}px at 540px 900px)`;
   }
-  if (f < from && (enter === "cut" || enter === "gate" || opacity === 0))
+  if (
+    f < from &&
+    (enter === "cut" || enter === "gate" || enter === "turn" || opacity === 0)
+  )
     return null;
   const id = `blur-${from}`;
   const moving = bx + by > 1;

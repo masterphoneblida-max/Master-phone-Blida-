@@ -23,7 +23,7 @@ import {
   SOFT,
 } from "./film";
 import { HOOK_FRAMES } from "../hook-engine/engine";
-import { Hook } from "./hook";
+import { Hook } from "./openings/smile";
 import { at, chapter, talkFrames } from "./timeline";
 import {
   Box,
@@ -2054,7 +2054,7 @@ const End = () => {
 
 const list: [string, React.FC, number, Move][] = [
   ["hook", Hook, 0, "cut"],
-  ["buy", Buy, HOOK_FRAMES - 11, "gate"],
+  ["buy", Buy, HOOK_FRAMES - 11, "turn"],
   ["weak", Weak, chapter("weak").from, "push"],
   ["heat", Heat, chapter("heat").from, "cut"],
   ["dull", Dull, chapter("dull").from, "up"],

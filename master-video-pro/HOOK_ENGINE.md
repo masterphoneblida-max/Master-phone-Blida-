@@ -1,5 +1,7 @@
 # MASTER HOOK ENGINE
 
+New videos use `PSYCHO_HOOK_ENGINE.md`, which adds a customer scene on top of these rules.
+
 The system for the first three seconds of every MASTER PHONE BLIDA video. Each
 video gets a new opening; the rules stay the same.
 
@@ -8,8 +10,8 @@ video gets a new opening; the rules stay the same.
 1. Read the transcript. Find its strongest fact, surprise or contradiction (`source`).
 2. Write 10 different hooks in Algerian Darija, 3 to 6 words each. Score curiosity, clarity and visual strength from 1 to 5. The best total wins.
 3. Choose a picture that *acts out* the hook (`concept`) and a palette that suits the subject. Neither may appear in `src/hook-engine/registry.ts` already.
-4. Put this in `src/FILM/hook-spec.ts` with `defineHook(...)` and add it to the registry.
-5. Build the scene in `src/FILM/hook.tsx` on the three beats below.
+4. Put this in `src/FILM/openings/NAME-spec.ts` with `defineHook(...)` and add it to the registry.
+5. Build the scene in `src/FILM/openings/NAME.tsx` on the three beats below.
 6. Add the sounds of the hook to the film's mix script, one per visible event.
 7. Run `npm run hook:check -- COMPOSITION`, then look at all 90 frames in `out/hook-COMPOSITION/sheet.png`.
 
@@ -43,3 +45,4 @@ candidates, best score, contrast, worn-out phrases, or repeats a concept or pale
 | Film | Hook | Concept | Palette |
 | --- | --- | --- | --- |
 | monolith (HONOR 200 Pro) | شريت تليفون ولّا مشكل؟ | Phone screen is a trapdoor; three veiled things below | signal yellow on petrol |
+| monolith (HONOR 200 Pro), psycho | علاش طاحت الضحكة؟ | The smile falls off the customer's face and returns upside down | tangerine joy to ice doubt |
