@@ -1,0 +1,92 @@
+[
+  {
+    "chapter": "hook",
+    "src": 0.08,
+    "frames": 73,
+    "from": 0
+  },
+  {
+    "chapter": "sold",
+    "src": 2.5,
+    "frames": 77,
+    "from": 73
+  },
+  {
+    "chapter": "lens",
+    "src": 5.07,
+    "frames": 110,
+    "from": 150
+  },
+  {
+    "chapter": "heat",
+    "src": 8.75,
+    "frames": 46,
+    "from": 260
+  },
+  {
+    "chapter": "heat",
+    "src": 10.56,
+    "frames": 63,
+    "from": 306
+  },
+  {
+    "chapter": "cool",
+    "src": 12.94,
+    "frames": 143,
+    "from": 369
+  },
+  {
+    "chapter": "inside",
+    "src": 17.72,
+    "frames": 91,
+    "from": 512
+  },
+  {
+    "chapter": "engine",
+    "src": 20.8,
+    "frames": 126,
+    "from": 603
+  },
+  {
+    "chapter": "road",
+    "src": 25.01,
+    "frames": 110,
+    "from": 729
+  },
+  {
+    "chapter": "scale",
+    "src": 28.69,
+    "frames": 98,
+    "from": 839
+  },
+  {
+    "chapter": "right",
+    "src": 32.05,
+    "frames": 112,
+    "from": 937
+  },
+  {
+    "chapter": "price",
+    "src": 36.04,
+    "frames": 107,
+    "from": 1049
+  },
+  {
+    "chapter": "colours",
+    "src": 39.61,
+    "frames": 114,
+    "from": 1156
+  },
+  {
+    "chapter": "ask",
+    "src": 43.74,
+    "frames": 103,
+    "from": 1270
+  },
+  {
+    "chapter": "send",
+    "src": 47.18,
+    "frames": 121,
+    "from": 1373
+  }
+]

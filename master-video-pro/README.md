@@ -9,6 +9,14 @@ Remotion video studio for MASTER PHONE BLIDA, run from Claude Code cloud session
 Composition: `src/MasterPhoneBlida.tsx`. Put photos, clips and audio in `public/`.
 Rendered videos in `out/` are not committed.
 
+## MASTER CINEMA 360
+
+The full method for new videos, kept as a Claude Code skill in
+`../.claude/skills/master-cinema-360/SKILL.md` and used for every new montage.
+Engine: `src/cinema360/` (camera, lens, colour script, solid Arabic words, hand).
+`src/cinema360/films.ts` records what each film used and stops the render when a
+later film repeats it. `npm run cinema:check -- out/film.mp4` checks a finished file.
+
 ## MASTER PSYCHO HOOK ENGINE
 
 The default opening for new videos: a scene lived through the eyes of the customer. See `PSYCHO_HOOK_ENGINE.md`.
@@ -66,3 +74,11 @@ The phone as a monument: every idea is one three.js world with one key light and
 - `npm run render:monolith` - render `out/monolith.mp4`
 - Reusable parts: `world.tsx` (camera, light, mirror floor, phone, person, 3D words, dust), `film.tsx` (focus-pull words, motion-blurred camera moves, phone and lens masks, grain). Scenes: `scenes.tsx`.
 - Needs `public/monolith/` (not committed: footage, textures, library effects).
+
+## Boukha vapour cooling film
+
+`npm run render:boukha` (about half an hour, resumable). One connected world about
+a phone that is not sold until it is understood. The film needs the local folder
+`public/boukha/` (customer footage and voice), which is not in the repository.
+Sound: `python3 scripts/mix-boukha.py`. Effects come from vidIQ's library and from
+the project's own sounds.

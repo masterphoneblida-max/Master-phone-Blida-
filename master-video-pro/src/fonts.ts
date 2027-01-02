@@ -74,3 +74,24 @@ for (const [family, file, weight] of [
     });
   }
 }
+
+/** Rubik: round and heavy, cut in 3D. Readex: light companion for captions and labels. */
+export const RUBIK = "MasterRubik";
+export const READEX = "MasterReadex";
+for (const [family, file, weight] of [
+  [RUBIK, "rubik", "900"],
+  [READEX, "readex-pro", "300"],
+  [READEX, "readex-pro", "600"],
+]) {
+  for (const [set, unicodeRange] of [
+    ["arabic", AR],
+    ["latin", LATIN],
+  ]) {
+    loadFont({
+      family,
+      url: staticFile(`fonts/${file}-${set}-${weight}-normal.woff2`),
+      weight,
+      unicodeRange,
+    });
+  }
+}

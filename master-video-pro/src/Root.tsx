@@ -1,3 +1,5 @@
+import { Boukha } from "./boukha/Boukha";
+import { TOTAL as BOUKHA_TOTAL } from "./boukha/timeline";
 import "./hook-engine/registry";
 import { Composition } from "remotion";
 import { HonorTestimonial } from "./honor/HonorTestimonial";
@@ -69,6 +71,14 @@ export const RemotionRoot: React.FC = () => {
         id="Monolith"
         component={Monolith}
         durationInFrames={monolithTalk + MONOLITH_END}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Boukha"
+        component={Boukha}
+        durationInFrames={BOUKHA_TOTAL}
         fps={30}
         width={1080}
         height={1920}
