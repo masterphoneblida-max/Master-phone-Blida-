@@ -178,11 +178,11 @@ const Hook = () => {
         size={128}
         color={"#F4F8FB"}
         face="line"
-        to={at(1.9)}
+        to={hit + 1}
       >
         أكثر حاجة
       </Say>
-      <Say at={at(0.84)} y={1510} size={200} color={"#F4F8FB"} to={at(1.9)}>
+      <Say at={at(0.84)} y={1510} size={200} color={"#F4F8FB"} to={hit + 1}>
         تهبّط
       </Say>
       <Say at={at(1.46)} y={1600} size={150} color="#fff">
@@ -640,7 +640,7 @@ const Know = () => {
 // 8 - the chip lights a whole city of circuits
 const Chip = () => {
   const { f, t, u } = useClock("chip");
-  const land = at(13.5);
+  const land = at(13.12);
   const p = ramp(f, land - 9, 9, IN);
   const live = ramp(f, land, 26, OUT);
   const traces = useMemo(
@@ -1341,7 +1341,7 @@ const Full = () => {
       >
         <Mirror color="#5FA384" strength={0.35}>
           {barH.map((h, i) => {
-            const g = Math.max(0.001, pop(f, at(39.6) - 3 + i * 3, 11));
+            const g = Math.max(0.001, pop(f, at(39.55) - 5 + i * 2, 11));
             return (
               <Box
                 key={h}
@@ -1442,6 +1442,12 @@ const Snuff = () => {
           />
         ) : null}
       </World>
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(transparent 62%, rgba(10,14,18,.72) 90%)",
+        }}
+      />
       {f >= out
         ? Array.from({ length: 11 }, (_, i) => {
             const k = (f - out - i * 3) / 30;
@@ -1530,9 +1536,9 @@ const LensIn = () => {
     <AbsoluteFill>
       <Air top="#CFE2E6" low="#5F8C99" glow="rgba(255,255,255,.9)" />
       <World
-        cam={[mix(1.7, -0.373, k), mix(0.4, 0.784, k), mix(5.6, 0.85, k)]}
+        cam={[mix(1.7, -0.248, k), mix(0.4, 0.784, k), mix(5.6, 0.85, k)]}
         look={[
-          mix(0, -0.373, Math.min(1, k * 2.2)),
+          mix(0, -0.248, Math.min(1, k * 2.2)),
           mix(0.1, 0.784, Math.min(1, k * 2.2)),
           0,
         ]}
@@ -1590,7 +1596,7 @@ const Planet = () => {
         light="#FFE3B8"
         lightFrom={[6, 4, -1.5]}
         power={5}
-        fill={0.12}
+        fill={0.35}
         env={0.12}
       >
         <Specks
@@ -1916,10 +1922,11 @@ const Key: React.FC<{
   readonly y: number;
   readonly hit: number;
   readonly color: string;
+  readonly rise: number;
   readonly icon: "plus" | "page" | "share";
-}> = ({ x, y, hit, color, icon }) => {
+}> = ({ x, y, hit, rise, color, icon }) => {
   const f = useCurrentFrame();
-  const up = ramp(f, hit - 15, 14, OUT);
+  const up = ramp(f, rise, 16, OUT);
   const press = f >= hit ? Math.exp(-(f - hit) / 5) : 0;
   const on = f >= hit ? 1 : 0;
   const ink = "#2A2015";
@@ -2034,9 +2041,30 @@ const Outro = () => {
         fog={["#DCC9A4", 12, 26]}
       >
         <Ground color="#D8C29A" size={36} />
-        <Key x={1.25} y={-1.5} hit={k[0]} color="#8FC3CF" icon="plus" />
-        <Key x={-1.25} y={-0.3} hit={k[1]} color="#D9A94F" icon="page" />
-        <Key x={1.05} y={1.25} hit={k[2]} color="#6DB592" icon="share" />
+        <Key
+          x={1.25}
+          y={-1.5}
+          hit={k[0]}
+          rise={chapter("outro").from + 1}
+          color="#8FC3CF"
+          icon="plus"
+        />
+        <Key
+          x={-1.25}
+          y={-0.3}
+          hit={k[1]}
+          rise={chapter("outro").from + 5}
+          color="#D9A94F"
+          icon="page"
+        />
+        <Key
+          x={1.05}
+          y={1.25}
+          hit={k[2]}
+          rise={chapter("outro").from + 9}
+          color="#6DB592"
+          icon="share"
+        />
         <Person
           position={[-1.7, 0, 2.1]}
           turn={2.3}
