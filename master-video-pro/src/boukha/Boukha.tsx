@@ -6,7 +6,7 @@ import {
 } from "remotion";
 import { Stage } from "../cinema360/stage";
 import { ease, spring, track, type V3 } from "../cinema360/rig";
-import { READEX } from "../fonts";
+import { ZAIN } from "../fonts";
 import {
   air,
   C,
@@ -15,6 +15,7 @@ import {
   INTO_LENS,
   INTO_STEAM,
   ONTO_CHIP,
+  OUT_OF_GLASS,
   OUT_OF_LENS,
   shot,
 } from "./camera";
@@ -31,12 +32,14 @@ import {
   Scale,
   Tunnel,
 } from "./sets";
+import { Boil } from "./openings/Boil";
 import "../cinema360/films";
 import "../hook-engine/registry";
 import { at, pages, talkFrames, TOTAL } from "./timeline";
 
 const SETS: [React.FC, number, number][] = [
-  [Chase, 0, INTO_LENS],
+  [Boil, 0, OUT_OF_GLASS],
+  [Chase, OUT_OF_GLASS, INTO_LENS],
   [Tunnel, INTO_LENS, OUT_OF_LENS],
   [Heat, OUT_OF_LENS, INTO_STEAM],
   [Chamber, INTO_STEAM, ONTO_CHIP],
@@ -51,6 +54,7 @@ const SETS: [React.FC, number, number][] = [
 
 /** Steam, darkness or colour that covers a join between two sets. */
 const VEILS: [number, number, number, string][] = [
+  [OUT_OF_GLASS - 4, OUT_OF_GLASS, OUT_OF_GLASS + 7, "#FFF4E2"],
   [INTO_LENS - 4, INTO_LENS, INTO_LENS + 7, "#0F2146"],
   [OUT_OF_LENS - 7, OUT_OF_LENS, OUT_OF_LENS + 8, "#F0A868"],
   [INTO_STEAM - 11, INTO_STEAM, INTO_STEAM + 12, "#EAF7F8"],
@@ -93,10 +97,11 @@ const Captions: React.FC = () => {
         // the keys of the keyboard take the usual place for a moment
         bottom: f >= at(47.2) && f < at(48.2) ? 500 : 318,
         textAlign: "center",
-        fontFamily: READEX,
-        fontWeight: 600,
-        fontSize: 50,
-        lineHeight: 1.45,
+        fontFamily: ZAIN,
+        fontWeight: 800,
+        fontSize: f >= at(49.25) ? 52 : 57,
+        lineHeight: 1.3,
+        textWrap: f >= at(49.25) ? "nowrap" : "balance",
         color: ink,
         opacity: on,
         translate: `0 ${(1 - on) * 14}px`,
@@ -178,9 +183,9 @@ const Tag: React.FC<{
           color: ink,
           borderRadius: 99,
           padding: "10px 30px 14px",
-          fontFamily: READEX,
-          fontWeight: 600,
-          fontSize: 42,
+          fontFamily: ZAIN,
+          fontWeight: 800,
+          fontSize: 50,
           whiteSpace: "nowrap",
         }}
         dir="rtl"
@@ -205,9 +210,9 @@ const CallToAction: React.FC = () => {
         textAlign: "center",
         opacity: s,
         translate: `0 ${(1 - s) * 30}px`,
-        fontFamily: READEX,
-        fontWeight: 600,
-        fontSize: 58,
+        fontFamily: ZAIN,
+        fontWeight: 800,
+        fontSize: 68,
         color: "#10294F",
         textShadow: "0 0 18px #F3F7FA, 0 0 30px #F3F7FA",
       }}
@@ -259,7 +264,7 @@ export const Boukha: React.FC = () => {
             : undefined
         }
         span={
-          f < INTO_LENS && f > at(5.6)
+          f < OUT_OF_GLASS || (f < INTO_LENS && f > at(5.6))
             ? 2.2
             : f > at(25) && f < at(28.8)
               ? 9

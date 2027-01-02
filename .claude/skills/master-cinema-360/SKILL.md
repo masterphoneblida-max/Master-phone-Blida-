@@ -35,7 +35,8 @@ The event starts on the word, not after it. A word that stands in the world is n
 
 ## 4. CINEMATIC 3D ENGINE
 `src/cinema360/`: `rig.ts` (camera spline, `aim`, `track` for labels on 3D points, `spring`, `ease`), `stage.tsx` (`Stage`: studio light, reflecting floor, moving shadows, a real lens with optical motion blur and depth of field, heat shimmer, veil), `props.tsx` (`makeWord` for solid Arabic, `Plate`, `Rod`, `Box`, `Ball`, `Hand`, footage textures).
-- Solid words: `node scripts/render-words.mjs words.json DIR rubik`, then `python3 scripts/trace-words.py DIR shapes.json`.
+- Type: compare open-licence Arabic faces with the real words of the film before choosing, one heavy face and one companion, different from the last film (section Type in `HOOK_ENGINE.md`).
+- Solid words: `node scripts/render-words.mjs words.json DIR FACE`, then `python3 scripts/trace-words.py DIR shapes.json [OLD.json]`.
 - Put places on their own plots and join them where the picture is covered: lens, steam, a drop, a wall of colour. No hard cuts, no row of cards.
 - About one new composition every 2 to 3 seconds; slow down when something must be read.
 - Model the real phone from the footage (proportions, camera island, logo place) or show the footage itself. Parts that are not in the footage are schematic: say so at delivery.

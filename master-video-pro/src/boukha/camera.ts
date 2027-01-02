@@ -4,6 +4,7 @@ import { car } from "./road";
 import { at, TOTAL } from "./timeline";
 
 /** Every set has its own plot of land; the joins are hidden in the lens, in steam and behind a wall of colour. */
+export const A = -100;
 export const B = 100;
 export const C = 200;
 export const D = 300;
@@ -11,6 +12,8 @@ export const E = 400;
 export const F = 500;
 
 /** Joins between takes. */
+/** Out of the boiling glass, into the white shop. */
+export const OUT_OF_GLASS = 46;
 export const INTO_LENS = at(7.05);
 export const OUT_OF_LENS = at(8.62);
 export const INTO_STEAM = at(17.3);
@@ -34,25 +37,47 @@ const ride = (t: number, off: V3, look: V3, o: Partial<Key> = {}): Key => {
 };
 
 const takes: Key[][] = [
-  // 1. The chase, the closed boxes, up the back of the phone and into its lens
+  // 0. The glass phone that boils under ice, and straight through its glass
   [
     {
       f: 0,
-      pos: [0.1, 1.15, 4.5],
-      look: [0, 1.58, 0],
-      iris: 0.012,
-      focus: [0, 1, 0],
+      pos: [A - 0.12, 1.86, 5.4],
+      look: [A, 1.68, 0],
+      iris: 0.006,
+      focus: [A, 1.5, 0.15],
     },
     {
-      f: 12,
-      pos: [0.02, 1.25, 4],
-      look: [0, 1.5, -2],
-      iris: 0.012,
-      focus: [0, 1, -2],
+      f: 13,
+      pos: [A + 0.1, 1.8, 4.95],
+      look: [A, 1.68, 0],
+      iris: 0.006,
+      focus: [A, 1.5, 0.15],
     },
-    { f: 27, pos: [-0.25, 1.5, 2.1], look: [0, 1.35, -4], roll: 0.02 },
-    { f: 42, pos: [0.25, 2.2, -0.9], look: [0, 1.25, -7.5], roll: -0.03 },
-    { f: 58, pos: [-0.2, 1.75, -3.6], look: [0, 1.3, -11], roll: 0.02 },
+    {
+      f: 26,
+      pos: [A + 1.15, 1.7, 3.1],
+      look: [A + 0.02, 1.68, 0],
+      roll: -0.05,
+      iris: 0.012,
+      focus: [A + 0.1, 1.5, 0.1],
+    },
+    {
+      f: 36,
+      pos: [A + 0.4, 1.5, 1.55],
+      look: [A + 0.06, 1.55, 0],
+      roll: 0.03,
+    },
+    { f: OUT_OF_GLASS, pos: [A + 0.05, 1.6, 0.3], look: [A + 0.05, 1.62, -1] },
+  ],
+  // 1. The chase, the closed boxes, up the back of the phone and into its lens
+  [
+    {
+      f: OUT_OF_GLASS,
+      pos: [0.14, 2, -0.3],
+      look: [0, 1.3, -8.3],
+      roll: -0.03,
+    },
+    { f: 62, pos: [-0.16, 1.95, -2.1], look: [0, 1.2, -9.8], roll: 0.02 },
     { f: 82, pos: [0.1, 2.4, -9], look: [0, 1.2, -16] },
     {
       f: 108,
@@ -312,6 +337,13 @@ export const shot = rig(takes);
 
 const INK = "#10294F";
 const PAPER = "#F4F8FB";
+const mint = {
+  sky: "#A5F0E2",
+  horizon: "#8FE8D8",
+  ground: "#63CDBB",
+  light: "#FFFDF2",
+  ink: "#06343A",
+};
 const glacier = {
   sky: "#DCE7F2",
   horizon: "#F3F7FA",
@@ -372,8 +404,24 @@ const ice = {
 export const air = defineColours("boukha", [
   {
     f: 0,
+    direction: "cinematic teal",
+    feeling: "fresh mint around a boiling phone: this cannot be",
+    ...mint,
+    power: 2.7,
+    fog: [9, 34],
+  },
+  {
+    f: OUT_OF_GLASS - 1,
+    direction: "cinematic teal",
+    feeling: "up to the glass",
+    ...mint,
+    power: 2.7,
+    fog: [9, 34],
+  },
+  {
+    f: OUT_OF_GLASS,
     direction: "glacier white",
-    feeling: "clean shop, something is off",
+    feeling: "clean shop, nobody explains",
     ...glacier,
     power: 2.9,
   },

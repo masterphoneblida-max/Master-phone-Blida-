@@ -16,9 +16,9 @@ export type Film = {
 export const FILMS: readonly Film[] = [
   {
     film: "Boukha",
-    guide:
-      "the phone that slips away from the buyer and comes back to the hand",
+    guide: "the phone that runs ahead of the camera and comes back to the hand",
     worlds: [
+      "glass phone that boils under ice",
       "white shop floor with pill gates",
       "corridor of closed boxes",
       "inside a lens",
@@ -34,12 +34,14 @@ export const FILMS: readonly Film[] = [
       "comment sky and keyboard",
     ],
     joins: [
+      "through the boiling glass",
       "through the camera lens",
       "through steam",
       "drop lands on the chip",
       "into the blue of the phone",
     ],
     colours: [
+      "cinematic teal",
       "glacier white",
       "titanium silver",
       "ice blue",
@@ -56,7 +58,7 @@ export const FILMS: readonly Film[] = [
       "glacier white",
     ],
     words: {
-      "ما يتباعش": "the hand closes on nothing and the word lands like a block",
+      "ما يتباعش": "the word lands like a block in front of the phone",
       "بلا شرح": "closed boxes with question marks fall like dominoes",
       الكاميرا: "the camera flies through the lens",
       السخانة: "phones soften and hang over their plinths",

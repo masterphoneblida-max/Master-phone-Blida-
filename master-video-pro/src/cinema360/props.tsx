@@ -57,6 +57,8 @@ export type Outlines = Record<
   {
     readonly w: number;
     readonly h: number;
+    /** Centre of the word above its line, to set several words on one line. */
+    readonly y?: number;
     readonly s: { readonly o: number[][]; readonly h: number[][][] }[];
   }
 >;

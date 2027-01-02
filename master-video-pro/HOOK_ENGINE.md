@@ -1,6 +1,6 @@
 # MASTER HOOK ENGINE
 
-New videos use `PSYCHO_HOOK_ENGINE.md`, which adds a customer scene on top of these rules.
+This file is used automatically for every new video (see `CLAUDE.md`). New videos use `PSYCHO_HOOK_ENGINE.md`, which adds a customer scene on top of these rules.
 
 The system for the first three seconds of every MASTER PHONE BLIDA video. Each
 video gets a new opening; the rules stay the same.
@@ -35,9 +35,18 @@ video gets a new opening; the rules stay the same.
 `engine.ts` stops the render when a film breaks the rules on word count, ten
 candidates, best score, contrast, worn-out phrases, or repeats a concept or palette.
 
+## Type
+
+- The typeface is chosen for the film, not taken from the last one. Render the real words of the hook in several open-licence Arabic faces side by side, then choose. Look at confusable letters (غ and ف, ت and ن) and at closed counters in the heaviest weight.
+- One heavy face for the solid words, one companion for the running line. Files and licences live in `public/fonts`.
+- Words of one row share a line: `y` in `shapes.json` is the centre of a word above its line. Tails must stay above the floor.
+- To change the face of a finished film without touching its layout: `render-words.mjs WORDS.json DIR FACE`, then `trace-words.py DIR shapes.json OLD.json`. Every word keeps its old width.
+- Used so far: Cairo, Alexandria with Amiri, El Messiri with Plex, Rubik with Readex, Alexandria with Zain.
+
 ## Parts to reuse
 
 - `src/hook-engine/kit.tsx`: `useTextTexture` (words printed on any surface, always fitted to its width), `Veil` (cloth over a hidden thing)
+- `src/boukha/openings/Boil.tsx`: `Swarm` (hundreds of small things in one draw), `SnowOn` (snow on the upper edges of a word), frost painted on glass, ice crystals around an outline, bubbles that race past the lens
 - `src/monolith/world.tsx`: camera, light, person, 3D words. `film.tsx`: easing, shakes, and the `gate` transition out of a hook
 
 ## Openings used so far
@@ -46,3 +55,5 @@ candidates, best score, contrast, worn-out phrases, or repeats a concept or pale
 | --- | --- | --- | --- |
 | monolith (HONOR 200 Pro) | شريت تليفون ولّا مشكل؟ | Phone screen is a trapdoor; three veiled things below | signal yellow on petrol |
 | monolith (HONOR 200 Pro), psycho | علاش طاحت الضحكة؟ | The smile falls off the customer's face and returns upside down | tangerine joy to ice doubt |
+| boukha (OnePlus Ace 5), first version | علاش هرب من اللي يشريه؟ | The phone slips out of the buyer's hand | glacier white and lacquer emerald |
+| boukha (OnePlus Ace 5) | كيفاه يغلي وهو بارد؟ | A glass phone boils inside while ice grows outside; the camera dives through it | fresh mint and boiling amber |

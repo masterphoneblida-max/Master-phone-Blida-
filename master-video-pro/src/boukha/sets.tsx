@@ -25,6 +25,7 @@ import {
   F,
   INTO_LENS,
   ONTO_CHIP,
+  OUT_OF_GLASS,
   OUT_OF_LENS,
   SHELF,
   TICK,
@@ -34,7 +35,7 @@ import shapes from "./shapes.json";
 import { car, progress, ROAD } from "./road";
 import { at, TOTAL } from "./timeline";
 
-const Word = makeWord(shapes as unknown as Outlines);
+export const Word = makeWord(shapes as unknown as Outlines);
 
 const INK: Look = {
   color: "#0E2A5E",
@@ -42,7 +43,7 @@ const INK: Look = {
   rough: 0.42,
   coat: 0.25,
 };
-const CHALK: Look = { color: "#FFFFFF", side: "#CBD8E6", rough: 0.55 };
+export const CHALK: Look = { color: "#FFFFFF", side: "#CBD8E6", rough: 0.55 };
 const COPPER: Look = {
   color: "#C4551C",
   side: "#8E3E14",
@@ -67,11 +68,11 @@ const TITAN: Look = {
   metal: 0.75,
   rough: 0.3,
 };
-const HAND: Look = { color: "#0B7A56", rough: 0.42, coat: 0.25 };
-const CUFF: Look = { ...GOLD };
+export const HAND: Look = { color: "#0B7A56", rough: 0.42, coat: 0.25 };
+export const CUFF: Look = { ...GOLD };
 
 /** Euler angles that point the fingers and the palm of the hand where we want them. */
-const orient = (fingers: V3, palm: V3): V3 => {
+export const orient = (fingers: V3, palm: V3): V3 => {
   const y = new THREE.Vector3(...fingers).normalize();
   const z = new THREE.Vector3(...palm);
   z.addScaledVector(y, -z.dot(y)).normalize();
@@ -126,7 +127,7 @@ const STEAM = Array.from({ length: 26 }, (_, i) => {
   return [r(1), r(2.3), r(3.7), r(5.1)] as const;
 });
 /** Soft clouds that rise and dissolve. */
-const Steam: React.FC<{
+export const Steam: React.FC<{
   readonly from: number;
   readonly position: V3;
   readonly n?: number;
@@ -253,9 +254,6 @@ export const Chase: React.FC = () => {
   const still = ease(f, 132, 146);
   const sway = (1 - still) * Math.sin(f / 7) * ease(f, 6, 14);
   const x = -(1 - still) * ease(f, 2, 12) * Math.sin(f / 15 + 0.5) * 0.5;
-  // the hand: reaches, closes on nothing, hangs there, is left behind
-  const reach = ease(f, -8, 9);
-  const miss = ease(f, 13, 25);
   const box = (i: number, side: number) => {
     const zi = -12.6 - i * 1.9;
     const t = at(4.2) + 2 + i * 2.6 + (side > 0 ? 2 : 0);
@@ -297,20 +295,6 @@ export const Chase: React.FC = () => {
   return (
     <>
       <Gates from={-6} n={8} step={5.5} />
-      <Word
-        k="hook1"
-        size={0.3}
-        depth={0.2}
-        position={[0, 2.86, -0.55]}
-        {...INK}
-      />
-      <Word
-        k="hook2"
-        size={0.36}
-        depth={0.2}
-        position={[0, 2.36, -0.55]}
-        {...EMERALD}
-      />
       <Ace
         position={[x, 1.06 + Math.abs(sway) * 0.03, z]}
         rotation={[
@@ -319,31 +303,15 @@ export const Chase: React.FC = () => {
           -sway * 0.06,
         ]}
       />
-      {f < 60 ? (
-        <Hand
-          grip={
-            f < 6 ? 0.18 : f < 12 ? 0.18 + (f - 6) * 0.135 : 1 - 0.45 * miss
-          }
-          cuff={CUFF}
-          {...HAND}
-          position={[
-            lerp(1.35, 0.72, reach) + miss * 1.5,
-            0.98 - miss * 0.35 + 0.05 * Math.sin(f / 4) * miss,
-            lerp(2.2, 0.95, reach) - 0.25 * ease(f, 6, 12) + miss * 0.5,
-          ]}
-          rotation={orient([-0.34, 0.14, -1], [-1, 0.1, 0.25])}
-          scale={[-1, 1, 1]}
-        />
-      ) : null}
-      <group position={[0, 0, -3.4]}>
-        <Fall t={at(0.92)}>
-          <Word k="nosell" size={0.52} depth={0.34} {...INK} />
+      <group position={[0, 0, -8.9]}>
+        <Fall t={OUT_OF_GLASS + 3}>
+          <Word k="nosell" size={0.62} depth={0.34} {...INK} />
         </Fall>
       </group>
-      <Pop t={at(1.44)} position={[0, 0, -8.2]}>
+      <Pop t={at(1.44) + 11} position={[0, 0, -7.1]} speed={1.5}>
         <Word
           k="until"
-          size={0.5}
+          size={0.42}
           depth={0.34}
           color="#2F62D0"
           side="#1B3E8F"
@@ -1430,7 +1398,7 @@ export const Price: React.FC = () => {
       g.save();
       g.translate(102 + i * 204.8, 80);
       g.rotate(Math.PI / 2);
-      g.font = "900 190px MasterRubik";
+      g.font = "900 176px MasterAlex";
       // a drum at rest shows nothing that could be read as a price
       if (i === 0 || !rest) g.fillText(i === 0 ? "؟" : String(i), 0, 8);
       g.restore();

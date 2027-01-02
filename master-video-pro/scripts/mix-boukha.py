@@ -11,10 +11,12 @@ def at(t):
     except ValueError: return at0(t + .25)
 
 
-# 1. the hand closes on nothing, the phone runs, words hit the floor
-add(1, ("swipe", .5)); add(5, ("whoosh-metal", .55, .8)); add(11, ("thump", .5), ("synth/pop", .35)); add(16, ("whoosh-bend", .45))
-add(at(.92), ("synth/hit", .85), ("barrel", .6), ("stone", .35, .6)); add(at(1.44) + 3, ("synth/pop", .5), ("tom", .35))
-add(at(1.9), ("whoosh-deep", .35, .8))
+# 1. the glass phone boils, freezes, the camera dives through it into the shop
+add(0, ("boil", .5, 1.25, .6), ("synth/pop", .4)); add(1, ("kettle", .22, .6)); add(4, ("hiss", .22, .7))
+add(13, ("ice", .75, 1), ("frost", .5, 1), ("synth/hit", .4)); add(24, ("whoosh-bend", .4))
+add(33, ("touch", .5), ("dive", .6, .7)); add(35, ("under", .5, .5)); add(37, ("bubble", .5))
+add(43, ("whoosh-deep", .5, .8), ("steam", .35, .5, .2))
+add(49, ("synth/hit", .7), ("stone", .35, .6)); add(at(1.44) + 11, ("synth/pop", .5), ("tom", .35)); add(64, ("whoosh-deep", .35, .8))
 for i, t in enumerate((2.7, 3.0, 3.3)): add(at(t), ("whoosh-tick", .22 + i * .04))
 add(at(3.6), ("synth/hit", .7), ("box", .55, .6)); add(at(4.2), ("synth/hit", .75), ("barrel", .5))
 for i in range(6): add(at(4.2) + 11 + i * 2.6, ("box", .34 + .03 * i, .5), ("thump", .25))

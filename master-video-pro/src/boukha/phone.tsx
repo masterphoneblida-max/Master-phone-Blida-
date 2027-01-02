@@ -11,7 +11,7 @@ export const PT = 0.105;
 /** Centre of the upper lens, relative to the phone. */
 export const LENS: V3 = [-0.294, 0.91, PT / 2 + 0.06];
 
-const TONES = {
+export const TONES = {
   blue: {
     top: "#B3C3EA",
     low: "#9FAEDD",
@@ -46,6 +46,55 @@ const LensEye: React.FC<{ readonly y: number }> = ({ y }) => (
     <Rod r={0.054} h={0.013} color="#141C33" metal={0.6} rough={0.15} />
     <Rod r={0.03} h={0.016} color="#04060C" metal={0.2} rough={0.08} coat={1} />
     <Rod r={0.02} h={0.018} color="#1B2B5C" metal={0.7} rough={0.1} />
+  </group>
+);
+
+/** The pill with two lenses and the light, where it sits on the back. */
+export const Island: React.FC<{ readonly rim: string }> = ({ rim }) => (
+  <group position={[-0.294, 0.71, PT / 2]}>
+    <Plate
+      w={0.275}
+      h={0.68}
+      r={0.1375}
+      d={0.07}
+      bevel={0.014}
+      position={[0, 0, 0.02]}
+      color={rim}
+      metal={0.5}
+      rough={0.3}
+    />
+    <Plate
+      w={0.222}
+      h={0.627}
+      r={0.111}
+      d={0.02}
+      bevel={0.004}
+      position={[0, 0, 0.05]}
+      color="#0A0C11"
+      metal={0.2}
+      rough={0.08}
+      coat={1}
+    />
+    <group position={[0, 0, 0.06]}>
+      <LensEye y={0.2} />
+      <LensEye y={-0.015} />
+      {[0.2, -0.015, -0.21].flatMap((y) =>
+        [0.5, 2.2, 3.5, 5.4].map((a) => (
+          <mesh
+            key={`${y}${a}`}
+            position={[0, y, 0.0015]}
+            rotation={[0, 0, a + y * 3]}
+          >
+            <ringGeometry args={[0.082, 0.105, 8, 1, 0, 0.42]} />
+            <Mat color="#232830" metal={0.7} rough={0.4} />
+          </mesh>
+        )),
+      )}
+      <mesh position={[0, -0.21, 0.003]}>
+        <circleGeometry args={[0.037, 32]} />
+        <Mat color="#E4E8EA" rough={0.3} glow={0.15} />
+      </mesh>
+    </group>
   </group>
 );
 
@@ -150,51 +199,7 @@ export const Ace: React.FC<{
             clearcoatRoughness={0.3}
           />
         </mesh>
-        <group position={[-0.294, 0.71, PT / 2]}>
-          <Plate
-            w={0.275}
-            h={0.68}
-            r={0.1375}
-            d={0.07}
-            bevel={0.014}
-            position={[0, 0, 0.02]}
-            color={c.rim}
-            metal={0.5}
-            rough={0.3}
-          />
-          <Plate
-            w={0.222}
-            h={0.627}
-            r={0.111}
-            d={0.02}
-            bevel={0.004}
-            position={[0, 0, 0.05]}
-            color="#0A0C11"
-            metal={0.2}
-            rough={0.08}
-            coat={1}
-          />
-          <group position={[0, 0, 0.06]}>
-            <LensEye y={0.2} />
-            <LensEye y={-0.015} />
-            {[0.2, -0.015, -0.21].flatMap((y) =>
-              [0.5, 2.2, 3.5, 5.4].map((a) => (
-                <mesh
-                  key={`${y}${a}`}
-                  position={[0, y, 0.0015]}
-                  rotation={[0, 0, a + y * 3]}
-                >
-                  <ringGeometry args={[0.082, 0.105, 8, 1, 0, 0.42]} />
-                  <Mat color="#232830" metal={0.7} rough={0.4} />
-                </mesh>
-              )),
-            )}
-            <mesh position={[0, -0.21, 0.003]}>
-              <circleGeometry args={[0.037, 32]} />
-              <Mat color="#E4E8EA" rough={0.3} glow={0.15} />
-            </mesh>
-          </group>
-        </group>
+        <Island rim={c.rim} />
         <Box
           size={[0.014, 0.2, 0.03]}
           position={[-PW / 2 - 0.004, 0.28, 0]}

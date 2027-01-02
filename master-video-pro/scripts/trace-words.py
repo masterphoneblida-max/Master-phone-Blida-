@@ -1,5 +1,7 @@
 """Word pictures (scripts/render-words.mjs) -> outlines for 3D extrusion, plus the shop logo from an earlier film.
-usage: trace-words.py WORDS_DIR OUT.json"""
+w, h: size of the word, y: its centre above the line, all in em.
+usage: trace-words.py WORDS_DIR OUT.json [OLD.json]
+With OLD.json every word keeps the width it had there, so a film can change its typeface without changing its layout."""
 import json, os, sys
 import cv2, numpy as np
 
@@ -21,7 +23,16 @@ for n in sorted(os.listdir(src)):
     groups = [g for g in groups.values() if g["o"] is not None]
     pts = np.vstack([g["o"] for g in groups]); lo, hi = pts.min(0), pts.max(0); c = (lo + hi) / 2
     f = lambda p: [[round(float(x - c[0]) / 400, 4), round(float(c[1] - y) / 400, 4)] for x, y in p]
-    res[n[:-4]] = {"w": round(float(hi[0] - lo[0]) / 400, 4), "h": round(float(hi[1] - lo[1]) / 400, 4),
+    res[n[:-4]] = {"w": round(float(hi[0] - lo[0]) / 400, 4), "h": round(float(hi[1] - lo[1]) / 400, 4), "y": round(float(450 - c[1]) / 400, 4),
                    "s": [{"o": f(g["o"]), "h": [f(h) for h in g["h"]]} for g in groups]}
+if len(sys.argv) > 3:
+    old = json.load(open(sys.argv[3]))
+    for k, v in res.items():
+        if k.startswith("logo") or k not in old: continue
+        m = min(old[k]["w"] / v["w"], 1.12 * old[k]["h"] / v["h"])
+        v["w"], v["h"], v["y"] = (round(v[n] * m, 4) for n in "why")
+        for g in v["s"]:
+            g["o"] = [[round(a * m, 4), round(b * m, 4)] for a, b in g["o"]]
+            g["h"] = [[[round(a * m, 4), round(b * m, 4)] for a, b in h] for h in g["h"]]
 json.dump(res, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
 print({k: (v["w"], v["h"]) for k, v in res.items()})

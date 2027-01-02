@@ -95,3 +95,19 @@ for (const [family, file, weight] of [
     });
   }
 }
+
+/** Zain: warm, open Arabic for running lines and labels, companion of Alexandria. */
+export const ZAIN = "MasterZain";
+for (const weight of ["800", "900"]) {
+  for (const [set, unicodeRange] of [
+    ["arabic", AR],
+    ["latin", LATIN],
+  ]) {
+    loadFont({
+      family: ZAIN,
+      url: staticFile(`fonts/zain-${set}-${weight}-normal.woff2`),
+      weight,
+      unicodeRange,
+    });
+  }
+}

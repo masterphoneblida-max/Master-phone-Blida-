@@ -24,7 +24,7 @@ The HONOR 200 Pro film has two openings in `src/monolith/openings/`: `smile` (in
 
 ## MASTER HOOK ENGINE
 
-Every new video gets its own three-second opening: see `HOOK_ENGINE.md`. Check one with `npm run hook:check -- Monolith`.
+Every new video gets its own three-second opening: see `HOOK_ENGINE.md`. Check one with `npm run hook:check -- Monolith` or, from a finished film, `npm run hook:check -- Boukha out/boukha.mp4`.
 
 ## Honor testimonial montage
 
