@@ -46,8 +46,9 @@ export const TOTAL = talkFrames + END_FRAMES;
 /** A phrase leaves as soon as its last word is standing in the world. */
 const ENDS: [number, number][] = [
   [2.58, 3.58],
-  [39.9, 41.2],
+  [39.9, 40.95],
   [23.18, 25.1],
+  [34.02, 35.3],
 ];
 export const pages = line.pages.map((p) => {
   const end = ENDS.find(([t]) => Math.abs(at(t) - 1 - p.from) < 2);

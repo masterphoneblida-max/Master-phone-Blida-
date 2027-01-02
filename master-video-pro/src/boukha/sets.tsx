@@ -343,7 +343,7 @@ export const Chase: React.FC = () => {
       <Pop t={at(1.44)} position={[0, 0, -8.2]}>
         <Word
           k="until"
-          size={0.6}
+          size={0.5}
           depth={0.34}
           color="#2F62D0"
           side="#1B3E8F"
@@ -452,20 +452,10 @@ export const Tunnel: React.FC = () => {
           centre
         />
       </Pop>
-      <Pop t={at(7.45) - 1} position={[0, -1.25, -7]} speed={1.5}>
-        <Word
-          k="first"
-          size={0.5}
-          depth={0.2}
-          {...CHALK}
-          side="#7FA4E0"
-          centre
-        />
-      </Pop>
       <Pop t={at(8.1)} position={[0, 0, -16]} speed={1.6}>
         <Word
           k="client"
-          size={0.95}
+          size={0.72}
           depth={0.3}
           {...CHALK}
           side="#7FA4E0"
@@ -1369,6 +1359,8 @@ export const RightWay: React.FC = () => {
       {f < at(34.2) ? <Coins /> : null}
       <Gates x={E} from={-74} n={6} step={6} />
       <group
+        // not before the scales have left the picture
+        visible={f >= at(31.98) - 9}
         position={[E, 0, -66.5]}
         rotation={[-(Math.PI / 2 - 0.05) * knock + bump, 0, 0]}
       >
@@ -1427,31 +1419,29 @@ export const RightWay: React.FC = () => {
 
 export const Price: React.FC = () => {
   const f = useCurrentFrame();
-  const strip = usePaint(
-    2048,
-    160,
-    (g) => {
-      g.fillStyle = "#FFF9EC";
-      g.fillRect(0, 0, 2048, 160);
-      g.fillStyle = "#4B340D";
-      g.textAlign = "center";
-      g.textBaseline = "middle";
+  const paint = (rest: boolean) => (g: CanvasRenderingContext2D) => {
+    g.fillStyle = "#FFF9EC";
+    g.fillRect(0, 0, 2048, 160);
+    g.fillStyle = "#4B340D";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.save();
+    for (let i = 0; i < 10; i++) {
       g.save();
-      for (let i = 0; i < 10; i++) {
-        g.save();
-        g.translate(102 + i * 204.8, 80);
-        g.rotate(Math.PI / 2);
-        g.font = "900 190px MasterRubik";
-        g.fillText(i === 0 ? "؟" : String(i), 0, 8);
-        g.restore();
-        g.fillStyle = "#D9B26A";
-        g.fillRect(i * 204.8 - 3, 0, 6, 160);
-        g.fillStyle = "#4B340D";
-      }
+      g.translate(102 + i * 204.8, 80);
+      g.rotate(Math.PI / 2);
+      g.font = "900 190px MasterRubik";
+      // a drum at rest shows nothing that could be read as a price
+      if (i === 0 || !rest) g.fillText(i === 0 ? "؟" : String(i), 0, 8);
       g.restore();
-    },
-    "strip",
-  );
+      g.fillStyle = "#D9B26A";
+      g.fillRect(i * 204.8 - 3, 0, 6, 160);
+      g.fillStyle = "#4B340D";
+    }
+    g.restore();
+  };
+  const strip = usePaint(2048, 160, paint(false), "strip");
+  const quiet = usePaint(2048, 160, paint(true), "quiet");
   return (
     <group position={[E, -3.2 * (1 - spring(f, at(35.72), 1.1, 0.7)), -95]}>
       <Plate
@@ -1496,7 +1486,7 @@ export const Price: React.FC = () => {
               <mesh rotation={[0, FACE, 0]}>
                 <cylinderGeometry args={[0.66, 0.66, 0.57, 60, 1, true]} />
                 <meshStandardMaterial
-                  map={strip}
+                  map={f < stop - 6 ? strip : quiet}
                   roughness={0.4}
                   side={THREE.DoubleSide}
                 />
@@ -1636,7 +1626,7 @@ export const Colours: React.FC = () => {
         <Word k="noir" size={0.6} depth={0.2} {...CHALK} />
       </Pop>
       <Pop t={at(42.7)} position={[1.78, 0.34, 0.75]}>
-        <Word k="bleu" size={0.29} depth={0.14} {...INK} />
+        <Word k="bleu" size={0.25} depth={0.14} {...INK} />
       </Pop>
     </group>
   );

@@ -67,6 +67,15 @@ const veil = (f: number): [string, number] => {
   return ["#ffffff", 0];
 };
 
+/** Light ground for text that runs over the green hand. */
+const PLATE: React.CSSProperties = {
+  display: "inline-block",
+  background: "rgba(252,253,254,.93)",
+  borderRadius: 99,
+  padding: "6px 34px 14px",
+  textShadow: "none",
+};
+
 /** The running line: small, calm, one phrase at a time, the spoken word a little stronger. */
 const Captions: React.FC = () => {
   const f = useCurrentFrame();
@@ -94,21 +103,23 @@ const Captions: React.FC = () => {
         textShadow: `0 0 10px ${horizon}, 0 0 22px ${horizon}, 0 0 34px ${horizon}`,
       }}
     >
-      {p.words.map((w, i) => {
-        const said = f >= w.from - 1;
-        return (
-          <span
-            key={i}
-            style={{
-              opacity: said ? 1 : 0.42,
-              margin: "0 7px",
-              display: "inline-block",
-            }}
-          >
-            {w.text}
-          </span>
-        );
-      })}
+      <span style={f >= at(49.25) ? PLATE : undefined}>
+        {p.words.map((w, i) => {
+          const said = f >= w.from - 1;
+          return (
+            <span
+              key={i}
+              style={{
+                opacity: said ? 1 : 0.42,
+                margin: "0 7px",
+                display: "inline-block",
+              }}
+            >
+              {w.text}
+            </span>
+          );
+        })}
+      </span>
     </div>
   );
 };
@@ -127,7 +138,10 @@ const Tag: React.FC<{
   const q = track(shot(f), p);
   const s = Math.min(1, spring(f, from, 1.4, 0.8)) * (1 - ease(f, to - 6, to));
   const { ink } = air(f);
-  const [x, y] = [q.x + dx, q.y + dy];
+  // the label stays inside the picture when its point drifts away
+  const room = 75 + children.length * 11;
+  const x = Math.min(1080 - room, Math.max(room, q.x + dx));
+  const y = Math.max(210, q.y + dy);
   return (
     <>
       <svg
@@ -146,8 +160,8 @@ const Tag: React.FC<{
         <line
           x1={q.x}
           y1={q.y}
-          x2={q.x + dx * s * 0.94}
-          y2={q.y + dy * s * 0.94}
+          x2={q.x + (x - q.x) * s * 0.94}
+          y2={q.y + (y - q.y) * s * 0.94}
           stroke={ink}
           strokeWidth={4}
           strokeLinecap="round"
@@ -187,30 +201,32 @@ const CallToAction: React.FC = () => {
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: 300,
+        bottom: 286,
         textAlign: "center",
         opacity: s,
         translate: `0 ${(1 - s) * 30}px`,
         fontFamily: READEX,
         fontWeight: 600,
-        fontSize: 54,
+        fontSize: 58,
         color: "#10294F",
         textShadow: "0 0 18px #F3F7FA, 0 0 30px #F3F7FA",
       }}
     >
-      كتب{" "}
-      <span
-        style={{
-          background: "#0F8A62",
-          color: "#fff",
-          borderRadius: 99,
-          padding: "4px 34px 12px",
-          textShadow: "none",
-        }}
-      >
-        مهتم
-      </span>{" "}
-      في التعليقات
+      <span style={{ ...PLATE, padding: "18px 44px 26px" }}>
+        كتب{" "}
+        <span
+          style={{
+            background: "#0F8A62",
+            color: "#fff",
+            borderRadius: 99,
+            padding: "4px 34px 12px",
+            textShadow: "none",
+          }}
+        >
+          مهتم
+        </span>{" "}
+        في التعليقات
+      </span>
     </div>
   );
 };
