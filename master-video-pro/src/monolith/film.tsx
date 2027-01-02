@@ -183,7 +183,7 @@ export const Finish: React.FC = () => {
   );
 };
 
-export type Move = "cut" | "down" | "up" | "push" | "phone" | "lens";
+export type Move = "cut" | "down" | "up" | "push" | "phone" | "lens" | "gate";
 /** Scene change as one continuous camera move, with real directional blur. */
 export const Shot: React.FC<{
   readonly from: number;
@@ -232,6 +232,17 @@ export const Shot: React.FC<{
     const h = w * 2.15;
     clip = `inset(${960 - h / 2}px ${540 - w / 2}px ${960 - h / 2}px ${540 - w / 2}px round ${w * 0.11}px)`;
   }
+  // Out of the hook: the phone-shaped opening is done within ten frames.
+  if (enter === "gate" && f < from + 10) {
+    const p = interpolate(f, [from - 1, from + 10], [0, 1], {
+      ...clamp,
+      easing: SOFT,
+    });
+    const w = 1500 * p ** 1.35;
+    const h = w * 2.15;
+    const y0 = mix(1240, 960, p);
+    clip = `inset(${y0 - h / 2}px ${540 - w / 2}px ${1920 - y0 - h / 2}px ${540 - w / 2}px round ${w * 0.11}px)`;
+  }
   if (enter === "lens" && f < from + 11) {
     const p = interpolate(f, [from - 7, from + 9], [0, 1], {
       ...clamp,
@@ -239,7 +250,8 @@ export const Shot: React.FC<{
     });
     clip = `circle(${p * p * 1150}px at 540px 900px)`;
   }
-  if (f < from && (enter === "cut" || opacity === 0)) return null;
+  if (f < from && (enter === "cut" || enter === "gate" || opacity === 0))
+    return null;
   const id = `blur-${from}`;
   const moving = bx + by > 1;
   return (

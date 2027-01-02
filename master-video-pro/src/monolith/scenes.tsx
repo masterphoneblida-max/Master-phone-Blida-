@@ -22,6 +22,8 @@ import {
   shake,
   SOFT,
 } from "./film";
+import { HOOK_FRAMES } from "../hook-engine/engine";
+import { Hook } from "./hook";
 import { at, chapter, talkFrames } from "./timeline";
 import {
   Box,
@@ -42,157 +44,6 @@ const useClock = (id: string) => {
   const f = useCurrentFrame();
   const c = chapter(id);
   return { f, c, t: (f - c.from) / 30, u: (f - c.from) / (c.to - c.from) };
-};
-
-// 1 - morale falls down the shaft and breaks the ground
-const Hook = () => {
-  const { f } = useClock("hook");
-  const hit = at(1.3);
-  const y =
-    f < hit
-      ? mix(
-          5.2,
-          0,
-          interpolate(f, [0, hit], [0, 1], {
-            ...clamp,
-            easing: Easing.in(Easing.poly(2.6)),
-          }),
-        )
-      : 0;
-  const [sx, sy] = shake(f, hit, 0.22);
-  const after = ramp(f, hit, 50, OUT);
-  return (
-    <AbsoluteFill>
-      <Air
-        top="#AEB9C6"
-        low="#2B323B"
-        glow="rgba(235,242,250,.9)"
-        at="50% 0%"
-        reach="60% 55%"
-      />
-      <Shaft x={540} color="#F4F8FF" width={900} tilt={0} power={0.7} />
-      <World
-        cam={[
-          sx + mix(-0.5, 0.5, after),
-          mix(1.15, 3.9, after) + sy,
-          mix(7.6, 9.4, after),
-        ]}
-        look={[0, mix(mix(3.1, 1.5, ramp(f, 0, hit, IN)), 1.45, after), 0]}
-        roll={mix(0.05, 0, ramp(f, 0, hit + 6, SOFT))}
-        light="#F3F7FF"
-        lightFrom={[1.5, 12, 4]}
-        power={4.2}
-        fill={0.5}
-        fog={["#7C8794", 8, 30]}
-        env={0.7}
-      >
-        {Array.from({ length: 9 }, (_, i) =>
-          [-1, 1].map((s) => (
-            <Box
-              key={`${i}${s}`}
-              w={0.7}
-              h={17}
-              d={0.7}
-              position={[s * (3.1 + (i % 2) * 0.3), 7, -i * 2.2 + 2]}
-              color="#3E4650"
-              rough={0.9}
-            />
-          )),
-        )}
-        <Ground color="#59636F" size={40} />
-        <Solid
-          k="moral"
-          size={1.06}
-          depth={0.5}
-          position={[0, y, 0]}
-          rotation={[
-            mix(-0.5, 0, ramp(f, 0, hit, IN)) - (f > hit ? 0.05 : 0),
-            mix(0.35, -0.08, ramp(f, 0, hit, Easing.linear)),
-            f > hit
-              ? -0.075 * pop(f, hit, 7)
-              : mix(0.16, 0, ramp(f, 0, hit, IN)),
-          ]}
-          color="#F2F0EA"
-          side="#8C9097"
-          rough={0.55}
-        />
-        {f >= hit
-          ? Array.from({ length: 34 }, (_, i) => {
-              const r = (k: string) => random(`h${k}${i}`);
-              const k = (f - hit) / 30;
-              const a = r("a") * Math.PI * 2;
-              const v = 2 + r("v") * 4;
-              const s = 0.05 + r("s") * 0.16;
-              return (
-                <Box
-                  key={i}
-                  w={s}
-                  h={s * 0.7}
-                  d={s}
-                  position={[
-                    Math.cos(a) * (0.9 + v * k * 0.8),
-                    Math.max(s / 3, (1.4 + r("u") * 4.4) * k - 6.5 * k * k),
-                    Math.sin(a) * (0.5 + v * k * 0.8),
-                  ]}
-                  rotation={[k * 7 * r("x"), i, k * 6]}
-                  color="#A4ACB6"
-                  rough={0.9}
-                />
-              );
-            })
-          : null}
-        {f >= at(1.46) - 6 ? (
-          <Person
-            position={[0, 0, 2.5]}
-            turn={Math.PI}
-            scale={0.92 * ramp(f, at(1.46) - 6, 8)}
-          />
-        ) : null}
-        <Specks
-          n={110}
-          color="#FFFFFF"
-          size={0.05}
-          speed={-0.9}
-          area={[6, 7, 6]}
-        />
-      </World>
-      {f >= hit ? (
-        <div
-          style={{
-            position: "absolute",
-            left: 540 - 900,
-            top: 1010,
-            width: 1800,
-            height: 420,
-            background:
-              "radial-gradient(ellipse 50% 50%, rgba(225,232,240,.85), transparent)",
-            transform: `scale(${0.3 + after * 1.1})`,
-            opacity: Math.exp(-(f - hit) / 14) * 0.8,
-          }}
-        />
-      ) : null}
-      <Bokeh color="#fff" n={6} seed="h" />
-      <Say
-        at={at(0.06)}
-        y={1340}
-        size={128}
-        color={"#F4F8FB"}
-        face="line"
-        to={hit + 1}
-      >
-        أكثر حاجة
-      </Say>
-      <Say at={at(0.84)} y={1510} size={200} color={"#F4F8FB"} to={hit + 1}>
-        تهبّط
-      </Say>
-      <Say at={at(1.46)} y={1600} size={150} color="#fff">
-        الزبون
-      </Say>
-      <Say at={at(1.94)} y={1750} size={104} color="#DCE5EE" face="thin">
-        الجزائري
-      </Say>
-    </AbsoluteFill>
-  );
 };
 
 // 2 - opening the box: the problems are inside
@@ -2203,7 +2054,7 @@ const End = () => {
 
 const list: [string, React.FC, number, Move][] = [
   ["hook", Hook, 0, "cut"],
-  ["buy", Buy, chapter("buy").from, "down"],
+  ["buy", Buy, HOOK_FRAMES - 11, "gate"],
   ["weak", Weak, chapter("weak").from, "push"],
   ["heat", Heat, chapter("heat").from, "cut"],
   ["dull", Dull, chapter("dull").from, "up"],

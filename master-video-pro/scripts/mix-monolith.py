@@ -5,9 +5,14 @@ at, start, TALK = timeline("monolith")
 D, cues = "public/monolith", []
 add = lambda f, *xs: cues.extend((x[0], f, *x[1:]) for x in xs)
 
-hit = at(1.3)
-add(4, ("whoosh-deep", .6), ("wind", .4, 1.3)); add(hit - 2, ("riser", .35))
-add(hit, ("stone", 1, 1.6), ("synth/hit", .9), ("quake", .45, 1.3), ("boom", .5))
+# the hook (src/monolith/hook.tsx): latch, trapdoor, dive, smash, lamps, lifted cloth
+latch, drop, smash, land = 15, at(.84), at(1.46), at(1.46) + 6
+add(1, ("tom", .5), ("synth/hit", .3))
+add(latch, ("door", .8, .5), ("click", .7), ("stone", .35, .4))
+add(drop + 2, ("box", .9, .7), ("thump", .8)); add(drop + 7, ("whoosh-deep", .8), ("wind", .45, .8))
+add(smash, ("stone", .9, 1.1), ("synth/hit", .9), ("boom", .5, 1.3)); add(land, ("thump", .7))
+for i in range(3): add(land + 3 + i * 4, ("click", .6), ("tom", .3 + i * .1))
+add(78, ("riser", .4))
 # camera moves between worlds
 for s in ("buy", "chip", "fall", "price", "outro"): add(start(s) + 1, ("whoosh-bend", .55))
 for s in ("dull", "mercury", "city", "full"): add(start(s) + 1, ("whoosh-tick", .55))

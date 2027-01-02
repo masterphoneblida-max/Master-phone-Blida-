@@ -34,6 +34,7 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
+    "hook:check": "node scripts/hook-check.mjs",
     "render": "remotion render MasterPhoneBlida out/master-phone-blida.mp4",
     "render:honor": "remotion render HonorTestimonial out/honor-magic-8-pro.mp4",
     "render:magic6": "remotion render Magic6 out/honor-magic-6-pro.mp4",

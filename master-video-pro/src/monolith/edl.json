@@ -1,122 +1,122 @@
 [
- {
-  "chapter": "hook",
-  "src": 0.0,
-  "frames": 78,
-  "from": 0
- },
- {
-  "chapter": "buy",
-  "src": 2.6,
-  "frames": 111,
-  "from": 78
- },
- {
-  "chapter": "weak",
-  "src": 6.3,
-  "frames": 34,
-  "from": 189
- },
- {
-  "chapter": "heat",
-  "src": 7.43,
-  "frames": 26,
-  "from": 223
- },
- {
-  "chapter": "dull",
-  "src": 8.29,
-  "frames": 41,
-  "from": 249
- },
- {
-  "chapter": "reveal",
-  "src": 9.64,
-  "frames": 58,
-  "from": 290
- },
- {
-  "chapter": "know",
-  "src": 11.56,
-  "frames": 38,
-  "from": 348
- },
- {
-  "chapter": "chip",
-  "src": 12.83,
-  "frames": 72,
-  "from": 386
- },
- {
-  "chapter": "cool",
-  "src": 15.24,
-  "frames": 68,
-  "from": 458
- },
- {
-  "chapter": "mercury",
-  "src": 17.51,
-  "frames": 77,
-  "from": 526
- },
- {
-  "chapter": "fall",
-  "src": 21.65,
-  "frames": 70,
-  "from": 603
- },
- {
-  "chapter": "like",
-  "src": 23.97,
-  "frames": 40,
-  "from": 673
- },
- {
-  "chapter": "city",
-  "src": 25.31,
-  "frames": 156,
-  "from": 713
- },
- {
-  "chapter": "name",
-  "src": 36.73,
-  "frames": 76,
-  "from": 869
- },
- {
-  "chapter": "full",
-  "src": 39.52,
-  "frames": 24,
-  "from": 945
- },
- {
-  "chapter": "snuff",
-  "src": 40.33,
-  "frames": 79,
-  "from": 969
- },
- {
-  "chapter": "lens",
-  "src": 43.22,
-  "frames": 86,
-  "from": 1048
- },
- {
-  "chapter": "price",
-  "src": 46.42,
-  "frames": 39,
-  "from": 1134
- },
- {
-  "chapter": "cta",
-  "src": 47.73,
-  "frames": 156,
-  "from": 1173
- },
- {
-  "chapter": "outro",
-  "src": 53.93,
-  "frames": 133,
-  "from": 1329
- }
+  {
+    "chapter": "hook",
+    "src": 0.0,
+    "frames": 78,
+    "from": 0
+  },
+  {
+    "chapter": "buy",
+    "src": 2.6,
+    "frames": 111,
+    "from": 78
+  },
+  {
+    "chapter": "weak",
+    "src": 6.3,
+    "frames": 34,
+    "from": 189
+  },
+  {
+    "chapter": "heat",
+    "src": 7.43,
+    "frames": 26,
+    "from": 223
+  },
+  {
+    "chapter": "dull",
+    "src": 8.29,
+    "frames": 41,
+    "from": 249
+  },
+  {
+    "chapter": "reveal",
+    "src": 9.64,
+    "frames": 58,
+    "from": 290
+  },
+  {
+    "chapter": "know",
+    "src": 11.56,
+    "frames": 38,
+    "from": 348
+  },
+  {
+    "chapter": "chip",
+    "src": 12.83,
+    "frames": 72,
+    "from": 386
+  },
+  {
+    "chapter": "cool",
+    "src": 15.24,
+    "frames": 68,
+    "from": 458
+  },
+  {
+    "chapter": "mercury",
+    "src": 17.51,
+    "frames": 77,
+    "from": 526
+  },
+  {
+    "chapter": "fall",
+    "src": 21.65,
+    "frames": 70,
+    "from": 603
+  },
+  {
+    "chapter": "like",
+    "src": 23.97,
+    "frames": 40,
+    "from": 673
+  },
+  {
+    "chapter": "city",
+    "src": 25.31,
+    "frames": 156,
+    "from": 713
+  },
+  {
+    "chapter": "name",
+    "src": 36.73,
+    "frames": 76,
+    "from": 869
+  },
+  {
+    "chapter": "full",
+    "src": 39.52,
+    "frames": 24,
+    "from": 945
+  },
+  {
+    "chapter": "snuff",
+    "src": 40.33,
+    "frames": 79,
+    "from": 969
+  },
+  {
+    "chapter": "lens",
+    "src": 43.22,
+    "frames": 86,
+    "from": 1048
+  },
+  {
+    "chapter": "price",
+    "src": 46.42,
+    "frames": 39,
+    "from": 1134
+  },
+  {
+    "chapter": "cta",
+    "src": 47.73,
+    "frames": 156,
+    "from": 1173
+  },
+  {
+    "chapter": "outro",
+    "src": 53.93,
+    "frames": 133,
+    "from": 1329
+  }
 ]

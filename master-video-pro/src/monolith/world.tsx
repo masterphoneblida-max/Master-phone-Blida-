@@ -562,10 +562,27 @@ export const Person: React.FC<{
   readonly scale?: number;
   readonly color?: string;
   readonly arm?: number;
-}> = ({ position, turn = 0, scale = 1, color = "#14161A", arm = 0 }) => {
+  /** both arms thrown up */
+  readonly fling?: number;
+  readonly lean?: number;
+  readonly squash?: number;
+}> = ({
+  position,
+  turn = 0,
+  scale = 1,
+  color = "#14161A",
+  arm = 0,
+  fling = 0,
+  lean = 0,
+  squash = 1,
+}) => {
   const mat = <meshStandardMaterial color={color} roughness={0.75} />;
   return (
-    <group position={position} rotation={[0, turn, 0]} scale={scale}>
+    <group
+      position={position}
+      rotation={[0, turn, lean]}
+      scale={[scale, scale * squash, scale]}
+    >
       {[-0.055, 0.055].map((x) => (
         <mesh key={x} castShadow position={[x, 0.23, 0]}>
           <capsuleGeometry args={[0.043, 0.37, 4, 10]} />
@@ -588,7 +605,7 @@ export const Person: React.FC<{
         <group
           key={s}
           position={[s * 0.155, 0.81, 0]}
-          rotation={[0, 0, s * 0.1 + (s > 0 ? arm : 0)]}
+          rotation={[0, 0, s * 0.1 + (s > 0 ? arm : 0) + s * fling]}
         >
           <mesh castShadow position={[0, -0.2, 0]}>
             <capsuleGeometry args={[0.032, 0.36, 4, 8]} />

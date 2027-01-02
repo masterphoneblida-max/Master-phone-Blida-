@@ -9,6 +9,10 @@ Remotion video studio for MASTER PHONE BLIDA, run from Claude Code cloud session
 Composition: `src/MasterPhoneBlida.tsx`. Put photos, clips and audio in `public/`.
 Rendered videos in `out/` are not committed.
 
+## MASTER HOOK ENGINE
+
+Every new video gets its own three-second opening: see `HOOK_ENGINE.md`. Check one with `npm run hook:check -- Monolith`.
+
 ## Honor testimonial montage
 
 - `python3 scripts/prepare.py SOURCE.mp4 honor` - cut list, voice track and sound effects (needs numpy and FFmpeg)

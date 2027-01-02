@@ -10,9 +10,9 @@ export const Monolith: React.FC = () => {
     <AbsoluteFill style={{ background: "#0B0E11", overflow: "hidden" }}>
       {SHOTS.map(({ id, from, to, enter, leave, Scene }) => {
         // A masked entrance needs the shot before it to stay underneath.
-        const masked = (m: string) => m === "phone" || m === "lens";
+        const masked = (m: string) => ["phone", "lens", "gate"].includes(m);
         const first = from - (masked(enter) ? 7 : 0);
-        const last = to + (masked(leave) ? 9 : 0);
+        const last = to + (masked(leave) ? (leave === "gate" ? 11 : 9) : 0);
         return f >= first && f < last ? (
           <Shot key={id} from={from} to={to} enter={enter} leave={leave}>
             <Scene />

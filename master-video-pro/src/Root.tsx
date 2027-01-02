@@ -1,3 +1,4 @@
+import "./hook-engine/registry";
 import { Composition } from "remotion";
 import { HonorTestimonial } from "./honor/HonorTestimonial";
 import { END_FRAMES, TALK_FRAMES } from "./honor/timeline";
